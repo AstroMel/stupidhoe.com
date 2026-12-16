@@ -238,7 +238,7 @@ const neon = (hex) => { const m = new THREE.MeshBasicMaterial({ color: C(hex), t
 const signMat = (t) => { const m = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false }); neonMats.push({ m, hex: '#ffffff', sign: true }); return m; };
 const NAMES = ['Casa Luna', 'Aurora', 'Mirage', 'The Pearl', 'Seashell', 'Palmetto', 'Coral Deco', 'Starlite', 'Rosewater', 'Lilac Court', 'Opal', 'Sirena', 'Marlin', 'Halcyon'];
 
-const CROWD = [], BEAMS = [], CLUBGLOW = [], MUSIC = [], NIGHTFX = [];
+const CROWD = [], BEAMS = [], CLUBGLOW = [], MUSIC = [], NIGHTFX = [], CLUBS = [];
 const hash01 = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
 function hotel(cx, cz, w, d, h, opts = {}) {
   const g = new THREE.Group(), base = opts.color || pick(PAL);
@@ -276,7 +276,7 @@ function hotel(cx, cz, w, d, h, opts = {}) {
       for (const sgn of [1, -1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 1.0), mq); m.position.set(x1 + 3.05, 3.0, cz + sgn * (cw / 2 - 0.2)); m.rotation.y = sgn > 0 ? 0 : Math.PI; g.add(m); const arm = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.5), toon(0xe8b64a)); arm.position.set(x1 + 2.6, 3.55, cz + sgn * (cw / 2 - 0.2)); g.add(arm); }
       const gm = new THREE.MeshBasicMaterial({ color: 0xff4f9a, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }); CLUBGLOW.push(gm);
       const floor = new THREE.Mesh(new THREE.PlaneGeometry(cw, 3.4), gm); floor.position.set(x1 + 0.06, 2.0, cz); floor.rotation.y = Math.PI / 2; g.add(floor);
-      MUSIC.push({ x: x1 + 2, z: cz, kind: 'club' });
+      MUSIC.push({ x: x1 + 2, z: cz, kind: 'club' }); CLUBS.push({ name: nm, x: x1 + 3.4, z: cz, h });
       const ropeM = toon(0xb3203f), goldM = toon(0xe8b64a);
       for (const [za, zb] of [[-cw / 2 + 1, -1.2], [1.2, cw / 2 - 1]]) {
         const len = zb - za, rope = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, len), ropeM); rope.position.set(x1 + 3.4, 0.85, cz + (za + zb) / 2); g.add(rope);
@@ -907,7 +907,7 @@ $('go').onclick = () => { spawnOther(); $('start').classList.add('hidden'); $('h
   setTimeout(() => talk(INTRO, () => { $('banner').classList.add('on'); setTimeout(() => $('banner').classList.remove('on'), 6500); setObj('Find the four shards of dusk.'); setTimeout(() => document.querySelector('.keys').classList.add('dim'), 16000); }), 500); };
 const clockEl = $('clock'), hintEl = $('hint');
 document.querySelectorAll('.pick button').forEach((b) => (b.onclick = () => { document.querySelectorAll('.pick button').forEach((x) => x.classList.toggle('on', x === b)); applyChar(b.dataset.c); }));
-$('stay').onclick = () => { $('end').classList.add('hidden'); S.live = true; clockEl.classList.add('on'); setObj('South Beach now keeps Miami time.'); };
+$('stay').onclick = () => { $('end').classList.add('hidden'); S.live = true; clockEl.classList.add('on'); setObj('South Beach now keeps Miami time.'); empireOn(); };
 
 function collect(s) {
   s.got = true; S.got++; gems[s.idx].style.setProperty('--c', s.c); gems[s.idx].classList.add('on'); chime(s.idx);
@@ -929,10 +929,66 @@ function startRitual() {
   ], () => { sunTarget = -0.17; sunRate = 0.55; setTimeout(() => talk([{ t: 'The sun slips into the sea. Along Ocean Drive, the neon wakes up.' }, { t: 'Across the water a small green light blinks on — close enough to touch, and just out of reach.' }], () => { S.cine = false; S.ended = true; $('end').classList.remove('hidden'); setObj(''); }), 11000); }), 5600);
 }
 
+
+/* ═════════════════════ Empire: the Ocean Drive nightlife layer (unlocks after "Wander on") ═════════════════════ */
+const EMP = { on: false, day: 1, cash: 2500, prestige: 10, heat: 5, over: false, clubs: [], open: false };
+const TIERS = [[1500, 650, 5], [3500, 1450, 9], [7000, 2900, 14], [11000, 4500, 18]];
+const beaconMat = new THREE.MeshBasicMaterial({ color: 0x5dffa6, toneMapped: false });
+CLUBS.forEach((c, i) => { const t = TIERS[i % 4], sc = 1 + 0.5 * Math.floor(i / 4); Object.assign(c, { cost: Math.round(t[0] * sc), income: Math.round(t[1] * sc), heat: t[2], owned: false, beacon: null }); EMP.clubs.push(c); });
+const empEl = document.createElement('div'); empEl.id = 'empire';
+empEl.innerHTML = `<div id="emp-bar"><span>Night <b id="e-day">1</b></span><span>Cash <b id="e-cash">$2,500</b></span><span>Prestige <b id="e-pres">10</b>/100</span><span>Heat <b id="e-heat">5</b>/100</span><button id="e-open">Empire · B</button></div>
+<div id="emp-panel" class="hidden"><h3>Ocean Drive</h3><div id="e-clubs"></div>
+<div class="row"><button id="e-night">Close the night</button><button id="e-gala">Palace gala · $1,200</button></div>
+<h3>People of the Drive</h3><div id="e-people"></div>
+<button id="e-pier" class="wide">Claim the Green Light pier · $15,000 + 75 Prestige</button><small>Walk up to a club and press <kbd>F</kbd> to buy it.</small></div>
+<div id="e-toast"></div><div id="e-out" class="hidden"><div><small id="eo-badge"></small><h2 id="eo-title"></h2><p id="eo-body"></p><button id="eo-again">Start a new run</button></div></div>`;
+$('hud').appendChild(empEl);
+const eT = $('e-toast'); let eTimer = 0;
+const etoast = (m) => { eT.textContent = m; eT.classList.add('on'); clearTimeout(eTimer); eTimer = setTimeout(() => eT.classList.remove('on'), 3400); };
+const money = (n) => '$' + n.toLocaleString();
+function empireRender() {
+  $('e-day').textContent = EMP.day; $('e-cash').textContent = money(EMP.cash); $('e-pres').textContent = EMP.prestige; $('e-heat').textContent = EMP.heat;
+  $('e-clubs').innerHTML = ''; EMP.clubs.forEach((c, i) => { const r = document.createElement('div'); r.className = 'club'; r.innerHTML = `<div><b>Club ${c.name}</b><small>+${money(c.income)}/night · +${c.heat} Heat</small></div>`; const b = document.createElement('button'); b.textContent = c.owned ? 'Owned' : 'Buy ' + money(c.cost); b.disabled = c.owned; b.onclick = () => empireBuy(c); r.appendChild(b); $('e-clubs').appendChild(r); });
+}
+function empireMutate(dc, dp, dh, msg) {
+  if (EMP.over) return; EMP.cash = Math.max(0, EMP.cash + dc); EMP.prestige = clamp(EMP.prestige + dp, 0, 100); EMP.heat = clamp(EMP.heat + dh, 0, 100); empireRender(); if (msg) etoast(msg);
+  if (EMP.heat >= 85) empireEnd('The spotlight burns out', 'Inspectors close the clubs', `Heat reached ${EMP.heat}/100. The city’s attention landed on Ocean Drive all at once, and the doors were shuttered before you could cross the bay.`);
+}
+function empireBuy(c) {
+  if (EMP.over || c.owned) return; if (EMP.cash < c.cost) { etoast(`Need ${money(c.cost)} for Club ${c.name}.`); return; }
+  c.owned = true; if (!c.beacon) { c.beacon = new THREE.Mesh(new THREE.OctahedronGeometry(0.7, 0), beaconMat); c.beacon.position.set(c.x - 1.2, c.h + 14, c.z); scene.add(c.beacon); } c.beacon.visible = true;
+  empireMutate(-c.cost, 8, 4, `Club ${c.name} is yours. (+8 Prestige)`);
+}
+function empireNearClub() { for (const c of EMP.clubs) if (Math.hypot(player.pos.x - c.x, player.pos.z - c.z) < 9 && player.pos.y < 12) return c; return null; }
+function empireBuyNear() { if (!EMP.on) return; const c = empireNearClub(); if (c) empireBuy(c); }
+function empireHint() { if (!EMP.on || EMP.over) return ''; const c = empireNearClub(); return c && !c.owned ? `F · buy Club ${c.name} · ${money(c.cost)}` : c ? `Club ${c.name} · yours` : ''; }
+function empireToggle() { if (!EMP.on) return; EMP.open = !EMP.open; $('emp-panel').classList.toggle('hidden', !EMP.open); }
+function empireEnd(badge, title, body) { EMP.over = true; $('eo-badge').textContent = badge; $('eo-title').textContent = title; $('eo-body').textContent = body; $('e-out').classList.remove('hidden'); }
+function empireReset() { Object.assign(EMP, { day: 1, cash: 2500, prestige: 10, heat: 5, over: false }); EMP.clubs.forEach((c) => { c.owned = false; if (c.beacon) c.beacon.visible = false; }); $('e-out').classList.add('hidden'); empireRender(); etoast('A new run begins on Ocean Drive.'); }
+const PEOPLE_CONTACTS = [
+  { name: 'The Muse', role: 'High-society broker', quote: 'Money opens the velvet rope, darling. Only Prestige gets you invited to the Green Light.', acts: [['Champagne toast · −$800, +10 Prestige', () => { if (EMP.cash < 800) return etoast('Need $800 for a champagne toast.'); empireMutate(-800, 10, -3, 'The Muse introduced you to the Palm Island donors.'); }], ['Ask about the pier', () => etoast('The Muse: “Reach 75 Prestige and $15,000 to claim the pier.”')]] },
+  { name: 'The Doorman', role: 'Keeps the Drive running', quote: 'Say the word and I’ll work the strip tonight. Fast money, boss. Just expect a few sirens.', acts: [['Weekend door takings · +$1,100, +11 Heat', () => empireMutate(1100, 0, 11, 'The doorman brought in the weekend takings.')], ['Quiet word with the inspectors · −$500, −12 Heat', () => { if (EMP.cash < 500) return etoast('Need $500.'); empireMutate(-500, 0, -12, 'The street cooled down.'); }]] },
+  { name: 'The Rival', role: 'Owns the east pier', quote: 'White suit, big dreams, a green light. Cross my bay without tribute and I’ll sink your clubs.', acts: [['Pay tribute · −$1,000, −15 Heat', () => { if (EMP.cash < 1000) return etoast('Need $1,000 for tribute.'); empireMutate(-1000, 2, -15, 'The rival accepted. Heat dropped.'); }], ['Publicly snub him · +8 Prestige, +14 Heat', () => empireMutate(0, 8, 14, 'Word spread down the Drive.')]] },
+];
+PEOPLE_CONTACTS.forEach((p) => { const d = document.createElement('div'); d.className = 'person'; d.innerHTML = `<b>${p.name}</b> <small>${p.role}</small><p>“${p.quote}”</p>`; p.acts.forEach(([l, f]) => { const b = document.createElement('button'); b.textContent = l; b.onclick = f; d.appendChild(b); }); $('e-people').appendChild(d); });
+$('e-open').onclick = empireToggle;
+$('e-night').onclick = () => { if (EMP.over) return; let cash = 400, heat = 2; EMP.clubs.forEach((c) => { if (c.owned) { cash += c.income; heat += c.heat; } }); EMP.day++; empireMutate(cash, 0, heat, `Night ${EMP.day}: +${money(cash)} from Ocean Drive (+${heat} Heat).`); };
+$('e-gala').onclick = () => { if (EMP.over) return; if (EMP.cash < 1200) return etoast('Need $1,200 to host a gala at the Palace.'); empireMutate(-1200, 14, -10, 'The Palace gala raised Prestige (+14) and cooled Heat (−10).'); };
+$('e-pier').onclick = () => {
+  if (EMP.over) return; if (EMP.prestige < 75 || EMP.cash < 15000) return etoast('Requires 75 Prestige and $15,000 to claim the Green Light pier.');
+  EMP.cash -= 15000; empireRender();
+  EMP.heat <= 35 ? empireEnd('Ending · Prestige victory', 'The Golden Dream', `You crossed the bay with ${EMP.prestige} Prestige and only ${EMP.heat} Heat, and claimed the Green Light as South Beach royalty.`) : empireEnd('Ending · Bittersweet victory', 'The Ghost of Biscayne', `You reached the Green Light, though ${EMP.heat} Heat still lingers over Ocean Drive. A fragile empire built on neon and champagne.`);
+};
+$('eo-again').onclick = empireReset;
+function empireOn() { if (EMP.on) return; EMP.on = true; empEl.classList.add('on'); empireRender(); etoast('Empire unlocked. Walk up to a club and press F, or press B.'); }
+function empireTick(t) { for (const c of EMP.clubs) if (c.beacon && c.beacon.visible) { c.beacon.rotation.y = t * 1.8; c.beacon.position.y = c.h + 14 + Math.sin(t * 2 + c.z) * 0.3; } }
+
 /* ═════════════════════════════ input ═════════════════════════════ */
 const keys = new Set(); let camYaw = -Math.PI / 2, camPitch = 0.1, camDist = 6.8, camDistT = 6.8; const touch = { mx: 0, mz: 0, rise: false };
 addEventListener('keydown', (e) => {
   if (e.code === 'KeyE' && !e.repeat && !S.talking) pressE = true;
+  if (e.code === 'KeyF' && !e.repeat && !S.talking) empireBuyNear();
+  if (e.code === 'KeyB' && !e.repeat && !S.talking) empireToggle();
   if (S.talking && ['Space', 'Enter', 'KeyE'].includes(e.code)) { e.preventDefault(); advance(); return; }
   keys.add(e.code); if (e.code === 'KeyM') toggleMusic(); if (e.code === 'Space') e.preventDefault();
 });
@@ -1026,6 +1082,7 @@ function step(dt) {
   const fx = -Math.sin(camYaw), fz = -Math.cos(camYaw), rx = Math.cos(camYaw), rz = -Math.sin(camYaw), run = free && (keys.has('ShiftLeft') || keys.has('ShiftRight')), speed = run ? 21 : 10.5;
   const kk = 1 - Math.exp(-dt * 6);
   if (pressE) { pressE = false; if (free) toggleRide(); }
+  empireTick(t);
   if (S.ride) rideStep(dt, ix, iz, run); else { player.vel.x += ((fx * iz + rx * ix) * speed - player.vel.x) * kk; player.vel.z += ((fz * iz + rz * ix) * speed - player.vel.z) * kk; }
   const rising = free && !S.ride && (keys.has('Space') || touch.rise), sinking = free && !S.ride && (keys.has('KeyC') || keys.has('ControlLeft'));
   if (rising) player.vy = Math.min(player.vy + 30 * dt, run ? 13 : 9); else if (sinking) player.vy = Math.max(player.vy - 28 * dt, -14); else player.vy += (-4 - player.vy) * (1 - Math.exp(-dt * 1.6));
@@ -1069,7 +1126,7 @@ function step(dt) {
       { who: P, t: 'Why can’t it be both of ours?' },
       { who: O, t: 'A dream only ever has room for one name on the door. …But go on. I’d rather watch it come alive than never have seen it.' }]); }
   }
-  { let msg = ''; if (S.ride) msg = `E · hop off  ·  A D steer  ·  Shift boost`; else if (free) { for (const v of VEH) if (Math.hypot(v.g.position.x - player.pos.x, v.g.position.z - player.pos.z) < 3.6) { msg = `E · ride the ${v.name}`; break; } } if (hintEl.textContent !== msg) { hintEl.textContent = msg; hintEl.classList.toggle('on', !!msg); } }
+  { let msg = ''; if (S.ride) msg = `E · hop off  ·  A D steer  ·  Shift boost`; else if (free) { for (const v of VEH) if (Math.hypot(v.g.position.x - player.pos.x, v.g.position.z - player.pos.z) < 3.6) { msg = `E · ride the ${v.name}`; break; } } if (free && !msg) msg = empireHint(); if (hintEl.textContent !== msg) { hintEl.textContent = msg; hintEl.classList.toggle('on', !!msg); } }
   if (air && rising) for (let i = 0; i < 2; i++) { tmp.set(player.pos.x + rr(-0.3, 0.3), player.pos.y + 0.2, player.pos.z + rr(-0.3, 0.3)); tmp2.set(rr(-0.3, 0.3), -rr(0.5, 2), rr(-0.3, 0.3)); emit(tmp, tmp2, '#ffe1a0', 0.8); }
   updateSparks(dt);
 
