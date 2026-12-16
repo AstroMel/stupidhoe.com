@@ -22,9 +22,11 @@
     <div class="gems"><i></i><i></i><i></i><i></i></div>
     <p id="obj"></p>
   </div>
+  <div id="hint"></div>
+  <div id="clock">12:00 PM</div>
   <div id="compass"><div id="arrow"></div><span id="dist"></span></div>
   <div class="keys">
-    <span><kbd>W A S D</kbd> walk</span><span><kbd>Shift</kbd> run</span><span><kbd>Space</kbd> float</span><span><kbd>C</kbd> sink</span><span>drag · look</span><span><kbd>M</kbd> music</span>
+    <span><kbd>W A S D</kbd> walk</span><span><kbd>Shift</kbd> run</span><span><kbd>Space</kbd> float</span><span><kbd>C</kbd> sink</span><span>drag · look</span><span><kbd>E</kbd> ride</span><span><kbd>M</kbd> music</span>
   </div>
   <button id="rise" aria-label="Float">▲</button>
   <div id="stick"><div></div></div>
@@ -35,12 +37,14 @@
 <div id="start">
   <div class="sunmark"></div>
   <p class="small">South Beach · 1990</p>
+  <div class="pick"><button data-c="maren" class="on"><b>Maren</b><small>the dreamer with the brand</small></button><button data-c="rafael"><b>Rafael</b><small>self-made builder of the shoreline</small></button></div>
   <button id="go">Begin</button>
 </div>
 
 <div id="end" class="hidden">
   <p class="small">South Beach · 1990</p>
   <h2>Fin.</h2>
+  <p class="small">After this, the beach keeps Miami time — sunrise, noon, and midnight.</p>
   <button id="stay">Wander on</button>
 </div>
 <script type="module" src="game.js"></script>
