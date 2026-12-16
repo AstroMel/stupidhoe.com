@@ -1,0 +1,45 @@
+:root{--pink:#ff8ccf;--hot:#ff4fa3;--aqua:#7ff3ff;--lav:#cdb4ff;--cream:#fff4ea}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#2a1850;color:var(--cream);font-family:'Cormorant Garamond',Georgia,serif;touch-action:none;user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hidden{display:none!important}
+
+#start,#end{position:fixed;inset:0;display:grid;place-items:center;z-index:10;
+  background:radial-gradient(120% 90% at 50% 100%,rgba(255,140,200,.55),rgba(90,50,160,.55) 55%,rgba(20,8,60,.85))}
+#start{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card{max-width:520px;margin:24px;padding:48px 44px 36px;text-align:center;border-radius:36px;
+  background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.08));
+  border:1px solid rgba(255,255,255,.45);box-shadow:0 20px 80px rgba(255,79,163,.35),inset 0 0 40px rgba(255,255,255,.15)}
+.eyebrow{font:500 12px 'Montserrat',sans-serif;letter-spacing:.38em;text-transform:uppercase;color:var(--aqua);text-shadow:0 0 14px rgba(127,243,255,.8)}
+h1{font:italic 300 clamp(52px,11vw,92px)/1 'Cormorant Garamond',serif;margin:14px 0 18px;
+  background:linear-gradient(180deg,#fff 10%,#ffc2e4 55%,#ff7cc4);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px rgba(255,79,163,.7))}
+.sub{font-size:21px;line-height:1.45;color:#fff;opacity:.92}
+button{font:500 13px 'Montserrat',sans-serif;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;color:#fff;margin-top:30px;
+  padding:16px 34px;border-radius:99px;border:1px solid rgba(255,255,255,.7);
+  background:linear-gradient(90deg,rgba(255,79,163,.85),rgba(160,110,255,.85));box-shadow:0 0 30px rgba(255,79,163,.6);transition:.25s}
+button:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 0 46px rgba(255,140,220,.95)}
+.fine{margin-top:22px;font:300 11px 'Montserrat',sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+
+#hud{position:fixed;inset:0;pointer-events:none;z-index:5}
+.brand{position:absolute;left:28px;top:22px;font:italic 500 26px 'Cormorant Garamond',serif;text-shadow:0 0 16px rgba(255,79,163,.9)}
+.brand span{display:block;font:300 10px 'Montserrat',sans-serif;letter-spacing:.35em;text-transform:uppercase;opacity:.85;margin-top:2px}
+.count{position:absolute;right:28px;top:20px;text-align:right;font:italic 300 38px 'Cormorant Garamond',serif;text-shadow:0 0 18px rgba(127,243,255,.9)}
+.count i{font-style:normal;color:var(--aqua)} .count u{text-decoration:none;opacity:.6;font-size:24px}
+.count small{display:block;font:300 10px 'Montserrat',sans-serif;letter-spacing:.35em;text-transform:uppercase;opacity:.85}
+#compass{position:absolute;left:50%;top:24px;transform:translateX(-50%);text-align:center}
+#arrow{width:0;height:0;margin:0 auto 4px;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:26px solid var(--aqua);
+  filter:drop-shadow(0 0 8px var(--aqua));transition:transform .08s linear}
+#dist{font:300 11px 'Montserrat',sans-serif;letter-spacing:.25em;text-transform:uppercase;text-shadow:0 0 8px #000a}
+#toast{position:absolute;left:50%;bottom:16%;transform:translate(-50%,16px);opacity:0;text-align:center;max-width:80vw;padding:16px 30px;border-radius:99px;
+  font:italic 400 26px 'Cormorant Garamond',serif;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 0 40px rgba(255,140,220,.6);transition:.7s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.keys{position:absolute;left:28px;bottom:22px;font:300 11px 'Montserrat',sans-serif;letter-spacing:.14em;line-height:2;opacity:.85;text-shadow:0 0 8px #000a;transition:opacity 2s}
+.keys.dim{opacity:.25}
+kbd{font:500 10px 'Montserrat',sans-serif;padding:3px 7px;border:1px solid rgba(255,255,255,.6);border-radius:6px;background:rgba(255,255,255,.14)}
+#rise,#stick{display:none}
+.touch #rise{display:block;position:absolute;right:26px;bottom:34px;width:84px;height:84px;margin:0;padding:0;font-size:30px;letter-spacing:0;border-radius:50%;pointer-events:auto}
+.touch #stick{display:block;position:absolute;left:34px;bottom:44px;width:120px;height:120px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12)}
+.touch #stick div{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(255,140,220,.8);box-shadow:0 0 20px var(--pink)}
+.touch .keys{display:none}
