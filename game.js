@@ -209,8 +209,8 @@ function facadeMat(hex, w, h) {
 function signTexture(text, color, w = 512, h = 160, vertical = false) {
   const [c, g] = cvs(w, h); g.textAlign = 'center'; g.textBaseline = 'middle';
   if (vertical) {
-    g.font = `600 ${h * 0.2}px Montserrat, sans-serif`; const ch = text.toUpperCase().split(''), step = h / (ch.length + 0.6);
-    ch.forEach((l, i) => { g.fillStyle = color; g.fillText(l, w / 2, (i + 0.85) * step); });
+    g.font = `700 ${Math.min(w * 0.7, h / (text.length + 0.6) * 0.95)}px Montserrat, sans-serif`; const ch = text.toUpperCase().split(''), step = h / (ch.length + 0.6);
+    ch.forEach((l, i) => { g.lineWidth = 7; g.strokeStyle = color; g.strokeText(l, w / 2, (i + 0.85) * step); g.fillStyle = '#fff8ea'; g.fillText(l, w / 2, (i + 0.85) * step); });
   } else {
     g.font = `italic 500 ${h * 0.62}px "Cormorant Garamond","Brush Script MT","Snell Roundhand",cursive`;
     g.lineWidth = 9; g.strokeStyle = color; g.strokeText(text, w / 2, h / 2); g.fillStyle = '#fff8ea'; g.fillText(text, w / 2, h / 2);
@@ -229,7 +229,7 @@ function hotel(cx, cz, w, d, h, opts = {}) {
   const cream = toon(0xfff6e6), trim = pick(ACCENT), trim2 = pick(ACCENT.filter((n) => n !== trim));
   if (opts.detail !== false) {
     const floors = Math.floor(h / 3.4);
-    for (let f = 1; f < Math.min(floors, 5); f++) { const led = edged(new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.18, w + 0.5), cream)); led.position.set(x1 + 0.7, f * (h / floors) - 0.2, cz); g.add(led); }
+    for (let f = 1; f < Math.min(floors, 5); f++) { const led = edged(new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.18, w + 0.5), cream)); led.position.set(x1 + 0.7, f * (h / floors) - 0.2, cz); g.add(led); const tube = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.12, w + 0.5), neon(f % 2 ? '#4fd8e8' : trim2)); tube.position.set(x1 + 1.42, f * (h / floors) - 0.2, cz); g.add(tube); }
     const th = h * rr(0.35, 0.6), tw = w * rr(0.32, 0.45), td = d * rr(0.5, 0.7);
     const tower = edged(new THREE.Mesh(new THREE.BoxGeometry(td, th, tw), [endMat, endMat, roofMat, roofMat, sideMat, sideMat])); const tz = cz + rr(-w * 0.15, w * 0.15);
     tower.position.set(x1 - td / 2 - 0.5, h + th / 2, tz); g.add(tower);
@@ -238,8 +238,8 @@ function hotel(cx, cz, w, d, h, opts = {}) {
     const n2 = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.2, w + 0.3), neon(trim2)); n2.position.set(x1 + 0.12, h * 0.55, cz); g.add(n2);
     const sx = x1 - 1.2, sz = cz + rr(-w * 0.3, w * 0.3), nm = opts.name || pick(NAMES);
     const fin = edged(new THREE.Mesh(new THREE.BoxGeometry(0.35, 7, 1.2), toon(base))); fin.position.set(sx, h + th + 3.8, sz); g.add(fin);
-    const finMat = signMat(signTexture(nm, trim, 120, 560, true));
-    const fs = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 7.6), finMat); fs.position.set(sx + 0.2, h + th + 3.8, sz); fs.rotation.y = Math.PI / 2; g.add(fs);
+    const finMat = signMat(signTexture(nm, trim, 200, 560, true));
+    const fs = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 7.6), finMat); fs.position.set(sx + 0.2, h + th + 3.8, sz); fs.rotation.y = Math.PI / 2; g.add(fs);
     const fs2 = fs.clone(); fs2.position.x = sx - 0.2; fs2.rotation.y = -Math.PI / 2; g.add(fs2);
     const sw = Math.min(w * 0.7, 10), sign = new THREE.Mesh(new THREE.PlaneGeometry(sw, sw * 0.31), signMat(signTexture(nm, trim))); sign.position.set(x1 + 1.55, 5.2, cz); sign.rotation.y = Math.PI / 2; g.add(sign);
     const porch = edged(new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.3, w * 0.8), cream)); porch.position.set(x1 + 1.3, 4.2, cz); g.add(porch);
