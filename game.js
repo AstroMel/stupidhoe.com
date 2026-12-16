@@ -674,6 +674,12 @@ for (let i = 0; i < AMB; i++) { ambPos.set([rr(-60, 60), rr(0.5, 26), rr(-60, 60
 const ambGeo = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(ambPos, 3));
 const amb = new THREE.Points(ambGeo, new THREE.PointsMaterial({ map: GLOW, size: 0.3, color: 0xffe1a0, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false })); amb.frustumCulled = false; scene.add(amb);
 
+const PIN = (() => {
+  const [c, g] = cvs(64, 64); g.fillStyle = '#ffffff'; g.fillRect(0, 0, 64, 64);
+  g.fillStyle = 'rgba(120,115,140,.38)'; for (let x = 4; x < 64; x += 16) g.fillRect(x, 0, 1.5, 64);
+  for (let i = 0; i < 64; i += 2) { g.fillStyle = 'rgba(150,130,100,.07)'; g.fillRect(0, i, 64, 1); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 2); t.anisotropy = 4; return t;
+})();
 /* ═════════════════════════════ the heroine ═════════════════════════════ */
 const player = { pos: new V3(14, 0, 34), vel: new V3(), face: Math.PI / 2, vy: 0, phase: 0 };
 const hero = new THREE.Group(); scene.add(hero);
@@ -702,7 +708,7 @@ const heroShadowBlob = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.6).rotateX(
 shadowed(hero, true, false);
 
 /* ═════════════════════════════ characters ═════════════════════════════ */
-const MR = { suit: toon('#f7f3ea', { side: THREE.DoubleSide, map: LINEN }), shoe: toon('#2b2230'), skin: toon('#c98f62'), hair: toon('#1d1620'), shade: new THREE.MeshBasicMaterial({ color: 0x121018 }) };
+const MR = { suit: toon('#f7f3ea', { side: THREE.DoubleSide, map: PIN }), shoe: toon('#2b2230'), skin: toon('#c98f62'), hair: toon('#1d1620'), shade: new THREE.MeshBasicMaterial({ color: 0x121018 }) };
 const MARENSKIRT = skirt.material;
 const maren0 = { skirtGeo: skirt.children[0].geometry };
 const jacketGeo = new THREE.LatheGeometry([[0.02, 0.66], [0.2, 0.68], [0.23, 0.92], [0.2, 1.14], [0.205, 1.3], [0.1, 1.38]].map(([x, y]) => new THREE.Vector2(x, y)), 28);
@@ -724,6 +730,19 @@ const marenOnly = [], rafaelOnly = [];
   const crown = add(new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.095, 0.085, 16), toon('#fff1d6')), rafaelOnly); crown.position.set(0, 1.69, 0);
   const brim = add(new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.008, 22), toon('#fff1d6')), rafaelOnly); brim.position.set(0, 1.645, 0);
   const hb = add(new THREE.Mesh(new THREE.CylinderGeometry(0.096, 0.096, 0.02, 16), PINK), rafaelOnly); hb.position.set(0, 1.66, 0);
+  /* — more 1920s — */
+  const hairM = M.hair, wave = toon('#8c3f1e');
+  const bob = add(new THREE.Mesh(new THREE.SphereGeometry(0.126, 28, 18, Math.PI / 2 + 0.75, Math.PI * 2 - 1.5, 0, Math.PI * 0.8).scale(1, 1.08, 1.04), hairM), marenOnly); bob.position.set(0, 1.56, -0.008);
+  for (const [y, r] of [[1.62, 0.12], [1.58, 0.124], [1.54, 0.122]]) { const w = add(new THREE.Mesh(new THREE.TorusGeometry(r, 0.006, 4, 24, Math.PI * 1.45), wave), marenOnly); w.position.set(0, y, -0.008); w.rotation.set(Math.PI / 2, 0, Math.PI * 0.275 + 0.0); w.rotation.z = Math.PI * 0.775 + Math.PI / 2 - Math.PI * 0.5; }
+  const fringe = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.006, 0.004, 0.24, 4), GOLDM, 56); const mm4 = new THREE.Matrix4();
+  for (let i = 0; i < 56; i++) { const a = i / 56 * Math.PI * 2; mm4.makeTranslation(Math.cos(a) * 0.35, 0.49, Math.sin(a) * 0.35); fringe.setMatrixAt(i, mm4); } add(fringe, marenOnly);
+  for (const a of arms) { const gl = new THREE.Mesh(new THREE.CylinderGeometry(0.047, 0.036, 0.4, 10), toon('#fffdf7', { map: LINEN })); gl.position.y = -0.4; a.add(gl); marenOnly.push(gl); const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.043, 0.008, 5, 12), GOLDM); cuff.rotation.x = Math.PI / 2; cuff.position.y = -0.2; a.add(cuff); marenOnly.push(cuff); }
+  const sun = add(new THREE.Mesh(new THREE.CircleGeometry(0.022, 12), GOLDM), marenOnly); sun.position.set(0.07, 1.27, 0.176); for (let r = 0; r < 8; r++) { const sp = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.02, 0.004), GOLDM); sp.position.set(0.07 + Math.cos(r * 0.785) * 0.034, 1.27 + Math.sin(r * 0.785) * 0.034, 0.176); sp.rotation.z = r * 0.785 - Math.PI / 2; hero.add(sp); marenOnly.push(sp); }
+  for (const [i, l] of legs.entries()) { const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.052, 0.12, 10), toon('#fffdf7')); sp.position.set(0, -0.82, 0.01); l.add(sp); rafaelOnly.push(sp); const st = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.012, 0.05), toon('#1d1620')); st.position.set(0, -0.78, 0.045); l.add(st); rafaelOnly.push(st); }
+  for (const sd of [-1, 1]) { const gl = add(new THREE.Mesh(new THREE.TorusGeometry(0.029, 0.004, 4, 14), toon('#e8b64a')), rafaelOnly); gl.position.set(sd * 0.038, 1.563, 0.1); }
+  const bridge = add(new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.004, 0.004), toon('#e8b64a')), rafaelOnly); bridge.position.set(0, 1.565, 0.1);
+  const nav = add(new THREE.Mesh(new THREE.CylinderGeometry(0.097, 0.097, 0.012, 16), toon('#1f2a52')), rafaelOnly); nav.position.set(0, 1.672, 0);
+  crown.scale.set(1, 0.7, 1); crown.position.y = 1.68; brim.scale.set(0.88, 1, 0.88); brim.position.y = 1.645; hb.position.y = 1.662;
   rafaelOnly.forEach((m) => (m.visible = false));
 })();
 function applyChar(id) {
@@ -731,9 +750,9 @@ function applyChar(id) {
   legs.forEach((l) => { l.children[0].material = R ? MR.suit : M.skin; l.children[1].material = R ? MR.shoe : M.shoe; l.children[2].visible = !R; });
   arms.forEach((a) => { a.children[0].material = R ? MR.suit : M.skin; a.children[1].material = R ? MR.skin : M.skin; });
   skirt.children.forEach((c) => { if (c.geometry) c.geometry = R ? jacketGeo : maren0.skirtGeo; }); skirt.geometry = R ? jacketGeo : maren0.skirtGeo; skirt.material = R ? MR.suit : MARENSKIRT;
-  hem.visible = overskirt.visible = !R; bangs.visible = !R; shades.visible = stache.visible = R;
+  hem.visible = overskirt.visible = !R; bangs.visible = !R; shades.visible = false; stache.visible = R;
   neck.material = head.material = R ? MR.skin : M.skin; hairCap.material = R ? MR.hair : M.hair;
-  ribbons.forEach((r) => (r.mesh.visible = !R)); marenOnly.forEach((m) => (m.visible = !R)); rafaelOnly.forEach((m) => (m.visible = R));
+  ribbons.forEach((r, i) => (r.mesh.visible = !R && i === 2)); marenOnly.forEach((m) => (m.visible = !R)); rafaelOnly.forEach((m) => (m.visible = R));
   if (typeof INTRO !== 'undefined') INTRO.forEach((l) => { if (l.who === old) l.who = MAREN; });
 }
 
