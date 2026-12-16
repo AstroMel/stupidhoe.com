@@ -108,3 +108,5 @@ kbd{font:600 12px 'Montserrat',sans-serif;padding:3px 7px;border:1px solid rgba(
 #looks small{font:600 10px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#fff1d6;opacity:.8;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 #looks button{font:600 10px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff1d6;background:rgba(45,53,86,.7);border:1px solid rgba(255,241,214,.25);border-radius:3px;padding:6px 11px;cursor:pointer}
 #looks button.on{background:#e8b64a;color:#2d3556;border-color:#e8b64a}
+#start .credits-link{position:absolute;right:22px;bottom:18px;font:600 11px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff3dc;opacity:.75;text-decoration:none}
+#start .credits-link:hover{opacity:1;color:#e8b64a}
