@@ -232,7 +232,7 @@ const neon = (hex) => { const m = new THREE.MeshBasicMaterial({ color: C(hex), t
 const signMat = (t) => { const m = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false }); neonMats.push({ m, hex: '#ffffff', sign: true }); return m; };
 const NAMES = ['Casa Luna', 'Aurora', 'Mirage', 'The Pearl', 'Seashell', 'Palmetto', 'Coral Deco', 'Starlite', 'Rosewater', 'Lilac Court', 'Opal', 'Sirena', 'Marlin', 'Halcyon'];
 
-const CROWD = [], BEAMS = [], CLUBGLOW = [];
+const CROWD = [], BEAMS = [], CLUBGLOW = [], MUSIC = [];
 const hash01 = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
 function hotel(cx, cz, w, d, h, opts = {}) {
   const g = new THREE.Group(), base = opts.color || pick(PAL);
@@ -266,6 +266,7 @@ function hotel(cx, cz, w, d, h, opts = {}) {
       for (const sgn of [1, -1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 1.0), mq); m.position.set(x1 + 3.05, 3.0, cz + sgn * (cw / 2 - 0.2)); m.rotation.y = sgn > 0 ? 0 : Math.PI; g.add(m); const arm = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.5), toon(0xe8b64a)); arm.position.set(x1 + 2.6, 3.55, cz + sgn * (cw / 2 - 0.2)); g.add(arm); }
       const gm = new THREE.MeshBasicMaterial({ color: 0xff4f9a, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }); CLUBGLOW.push(gm);
       const floor = new THREE.Mesh(new THREE.PlaneGeometry(cw, 3.4), gm); floor.position.set(x1 + 0.06, 2.0, cz); floor.rotation.y = Math.PI / 2; g.add(floor);
+      MUSIC.push({ x: x1 + 2, z: cz, kind: 'club' });
       const ropeM = toon(0xb3203f), goldM = toon(0xe8b64a);
       for (const [za, zb] of [[-cw / 2 + 1, -1.2], [1.2, cw / 2 - 1]]) {
         const len = zb - za, rope = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, len), ropeM); rope.position.set(x1 + 3.4, 0.85, cz + (za + zb) / 2); g.add(rope);
@@ -417,6 +418,7 @@ const LH = { z0: -170, z1: -286 }; let spawnTapTap = () => {}; const LHMURAL = [
     const fruit = new THREE.InstancedMesh(new THREE.SphereGeometry(0.17, 10, 8), toon(0xffffff), crates.length); crates.forEach(([x, y, zz, col], k) => { fruit.setMatrixAt(k, new THREE.Matrix4().makeTranslation(x, y, zz)); fruit.setColorAt(k, C(col)); }); g.add(fruit);
     for (let k = 0; k < 9; k++) CROWD.push({ x: X0 + 12 + hash01(k, 3) * 2.4, z: cz - 3 + hash01(3, k) * 6, ph: hash01(k, 7) * 6.28, dance: 1, ci: Math.floor(hash01(k, 11) * 6), si: Math.floor(hash01(11, k) * 4) });
     for (let k = 0; k < 28; k++) { const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.1, 6, 5), neon(pick(['#ffd27a', '#ff8fb3', '#7de3e0']))); bulb.position.set(X0 + 1 + (k / 27) * (Wd - 2), 4.1 - Math.sin(Math.PI * k / 27) * 0.01 + (k % 2) * 0.12, cz + Math.sin(k) * 4); g.add(bulb); }
+    MUSIC.push({ x: (X0 + X1) / 2, z: cz, kind: 'market' });
     shadowed(g); scene.add(g); colliders.push({ x0: X0 - 0.5, x1: X1 + 0.5, z0: mz0, z1: mz1, h: 0 });
   }
   /* tap-tap: a painted bus, rideable */
@@ -896,8 +898,38 @@ function startAudio() {
   const lfo = actx.createOscillator(); lfo.frequency.value = 0.12; const lg = actx.createGain(); lg.gain.value = 0.05; lfo.connect(lg); lg.connect(sg.gain); lfo.start(); ns.connect(lp); lp.connect(sg); sg.connect(master); ns.start();
   const chords = [[130.8, 196, 246.9, 329.6], [110, 164.8, 220, 261.6, 329.6], [174.6, 220, 261.6, 329.6], [196, 246.9, 293.7, 329.6, 392]]; let ci = 0;
   const play = () => { const t = actx.currentTime, dur = 8.5; chords[ci++ % 4].forEach((f, k) => { for (const det of [-6, 6]) { const o = actx.createOscillator(); o.type = 'triangle'; o.frequency.value = f; o.detune.value = det; const fl = actx.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = 900 + k * 100; const g = actx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.034, t + 2.2); g.gain.linearRampToValueAtTime(0, t + dur); o.connect(fl); fl.connect(g); g.connect(master); g.connect(verb); o.start(t); o.stop(t + dur + 0.2); } }); };
-  play(); setInterval(play, 8000);
+  play(); setInterval(play, 8000); startVenueMusic();
   const pent = [392, 440, 523.25, 587.33, 659.25, 783.99, 880]; setInterval(() => { if (rnd() < 0.6) bell(pick(pent), 0.045); }, 1400);
+}
+/* live music from venues: club beats along Ocean Drive, drums + steel-pan at the market */
+let musStep = 0, musTimer = null, noiseBuf = null;
+function startVenueMusic() { if (musTimer) return; musTimer = setInterval(venueTick, 140); }
+function tone(type, f0, f1, t, dur, vol, lp) {
+  const o = actx.createOscillator(); o.type = type; o.frequency.setValueAtTime(f0, t); if (f1) o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  const g = actx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  let n = o; if (lp) { const f = actx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp; o.connect(f); n = f; } n.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05);
+}
+function hiss(t, dur, vol, hp) {
+  if (!noiseBuf) { noiseBuf = actx.createBuffer(1, actx.sampleRate, actx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  const s = actx.createBufferSource(); s.buffer = noiseBuf; const f = actx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = hp; const g = actx.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + dur + 0.02);
+}
+function clubBeat(k, t, v) {
+  if (k % 4 === 0) tone('sine', 140, 45, t, 0.16, 0.55 * v);
+  if (k % 2 === 1) hiss(t, 0.05, 0.12 * v, 7000);
+  if ([0, 3, 6, 10, 12].includes(k)) tone('sawtooth', [55, 55, 65.41, 82.41, 98][[0, 3, 6, 10, 12].indexOf(k)], 0, t, 0.22, 0.2 * v, 420);
+  if (k === 4 || k === 12) [220, 261.63, 329.63].forEach((f) => tone('triangle', f, 0, t, 0.3, 0.07 * v, 1800));
+  tone('triangle', [440, 523.25, 659.25, 783.99][(k * 3) % 4], 0, t, 0.09, 0.035 * v, 2600);
+}
+function marketBeat(k, t, v) {
+  if ([0, 3, 6, 8, 11, 14].includes(k)) tone('sine', 230, 170, t, 0.12, 0.4 * v);
+  if ([2, 5, 10, 13].includes(k)) tone('sine', 340, 270, t, 0.09, 0.28 * v);
+  if (k % 2 === 0) hiss(t, 0.04, 0.07 * v, 6000);
+  if (k % 4 === 2) { const pan = [392, 440, 523.25, 587.33, 659.25, 783.99]; tone('sine', pan[(k * 5 + musStep) % 6], 0, t, 0.5, 0.12 * v); tone('sine', pan[(k * 5 + musStep) % 6] * 2.01, 0, t, 0.3, 0.04 * v); }
+}
+function venueTick() {
+  if (!actx || !musicOn || !S.started || S.cine) return;
+  const nightK = U.uDusk.value, k = musStep++ % 16, t = actx.currentTime + 0.05;
+  MUSIC.map((m) => ({ m, v: Math.pow(Math.max(0, 1 - Math.hypot(player.pos.x - m.x, player.pos.z - m.z) / 46), 2) * (m.kind === 'club' ? 0.12 + 0.88 * nightK : 0.9) })).filter((o) => o.v > 0.03).sort((a, b) => b.v - a.v).slice(0, 3).forEach(({ m, v }) => (m.kind === 'club' ? clubBeat(k, t, v) : marketBeat(k, t, v)));
 }
 function bell(f, vol = 0.07) { if (!actx || !musicOn) return; const t = actx.currentTime; for (const [m, v] of [[1, 1], [2.01, 0.3], [3.98, 0.12]]) { const o = actx.createOscillator(); o.type = 'sine'; o.frequency.value = f * m; const g = actx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * v, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 2.6); o.connect(g); g.connect(master); g.connect(verb); o.start(t); o.stop(t + 2.8); } }
 const chime = (i) => [0, 4, 7, 12].forEach((s, k) => setTimeout(() => bell(523.25 * Math.pow(2, (s + i * 2) / 12), 0.1), k * 90));
