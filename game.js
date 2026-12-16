@@ -4,6 +4,8 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+/* make sure the self-hosted fonts are ready before any canvas sign/mural texture is drawn (never block longer than 2.5 s) */
+await Promise.race([Promise.allSettled(['italic 500 40px "Cormorant Garamond"', 'italic 400 30px "Cormorant Garamond"', '700 30px Montserrat', '600 40px Montserrat'].map((f) => document.fonts.load(f))), new Promise((r) => setTimeout(r, 2500))]);
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 /* ═════════════════════════════ utils ═════════════════════════════ */
