@@ -93,3 +93,8 @@ kbd{font:600 9px 'Montserrat',sans-serif;padding:3px 6px;border:1px solid rgba(2
 #e-out h2{font:600 34px 'Cormorant Garamond',serif;color:#e8b64a;margin:8px 0}
 #e-out p{font:400 13px/1.6 Montserrat,sans-serif}
 #e-out small{font:600 10px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#5dffa6}
+
+#looks{position:absolute;right:24px;bottom:62px;display:flex;flex-direction:column;align-items:flex-end;gap:5px;pointer-events:auto}
+#looks small{font:600 10px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#fff1d6;opacity:.8;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+#looks button{font:600 10px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff1d6;background:rgba(45,53,86,.7);border:1px solid rgba(255,241,214,.25);border-radius:3px;padding:6px 11px;cursor:pointer}
+#looks button.on{background:#e8b64a;color:#2d3556;border-color:#e8b64a}

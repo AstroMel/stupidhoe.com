@@ -61,6 +61,14 @@ function miamiClock() {
 }
 const ALT0 = 0.24; let sunAlt = ALT0, sunTarget = ALT0, sunRate = 0.9; setSun(sunAlt);
 const NIGHT = { zen: '#04061a', up: '#0a1033', mid: '#141b4a', hor: '#262c66', glow: '#262c66' };
+/* night looks: Midnight Noir / Miami Dusk / Gold Gatsby (blend into the night sky, fog and fill light) */
+const LOOKS = {
+  midnight: { name: 'Midnight Noir', pal: NIGHT, hemi: '#7f93e6', ground: '#1a1d4a' },
+  dusk: { name: 'Miami Dusk', pal: { zen: '#1a0b34', up: '#35154f', mid: '#64236a', hor: '#b04a82', glow: '#d0668f' }, hemi: '#c18af0', ground: '#4a1f55' },
+  gatsby: { name: 'Gold Gatsby', pal: { zen: '#100d1a', up: '#1c1730', mid: '#392c3a', hor: '#6e4e36', glow: '#9a7040' }, hemi: '#d9b77a', ground: '#3a2a1a' },
+};
+let nightLook = 'midnight'; const LOOKC = { hemi: new THREE.Color(LOOKS.midnight.hemi), ground: new THREE.Color(LOOKS.midnight.ground) }; for (const k of ['zen', 'up', 'mid', 'hor', 'glow']) LOOKC[k] = new THREE.Color(NIGHT[k]);
+function setLook(id) { if (!LOOKS[id]) return; nightLook = id; document.querySelectorAll('#looks button').forEach((b) => b.classList.toggle('on', b.dataset.l === id)); }
 const ST = {
   A: { zen: '#3f78b8', up: '#86b4e4', mid: '#ffe3b5', hor: '#ffc766', glow: '#ffd27a' },
   B: { zen: '#2b4c8c', up: '#7d86c8', mid: '#ffb98c', hor: '#ff8f3f', glow: '#ff8a33' },
@@ -943,6 +951,8 @@ empEl.innerHTML = `<div id="emp-bar"><span>Night <b id="e-day">1</b></span><span
 <button id="e-pier" class="wide">Claim the Green Light pier · $15,000 + 75 Prestige</button><small>Walk up to a club and press <kbd>F</kbd> to buy it.</small></div>
 <div id="e-toast"></div><div id="e-out" class="hidden"><div><small id="eo-badge"></small><h2 id="eo-title"></h2><p id="eo-body"></p><button id="eo-again">Start a new run</button></div></div>`;
 $('hud').appendChild(empEl);
+const lookEl = document.createElement('div'); lookEl.id = 'looks'; lookEl.innerHTML = '<small>Night look · N</small>' + Object.entries(LOOKS).map(([k, v]) => `<button data-l="${k}"${k === nightLook ? ' class="on"' : ''}>${v.name}</button>`).join('');
+$('hud').appendChild(lookEl); lookEl.querySelectorAll('button').forEach((b) => (b.onclick = () => setLook(b.dataset.l)));
 const eT = $('e-toast'); let eTimer = 0;
 const etoast = (m) => { eT.textContent = m; eT.classList.add('on'); clearTimeout(eTimer); eTimer = setTimeout(() => eT.classList.remove('on'), 3400); };
 const money = (n) => '$' + n.toLocaleString();
@@ -987,6 +997,7 @@ function empireTick(t) { for (const c of EMP.clubs) if (c.beacon && c.beacon.vis
 const keys = new Set(); let camYaw = -Math.PI / 2, camPitch = 0.1, camDist = 6.8, camDistT = 6.8; const touch = { mx: 0, mz: 0, rise: false };
 addEventListener('keydown', (e) => {
   if (e.code === 'KeyE' && !e.repeat && !S.talking) pressE = true;
+  if (e.code === 'KeyN' && !e.repeat) { const ids = Object.keys(LOOKS); setLook(ids[(ids.indexOf(nightLook) + 1) % ids.length]); }
   if (e.code === 'KeyF' && !e.repeat && !S.talking) empireBuyNear();
   if (e.code === 'KeyB' && !e.repeat && !S.talking) empireToggle();
   if (S.talking && ['Space', 'Enter', 'KeyE'].includes(e.code)) { e.preventDefault(); advance(); return; }
@@ -1071,7 +1082,7 @@ addEventListener('resize', resize); resize();
 /* ═════════════════════════════ loop ═════════════════════════════ */
 const groundAt = (x, z) => (x > PIER.x0 - 1 && x < PIER.x1 + 1 && Math.abs(z - PIER.z) < PIER.w / 2) ? PIER.y : 0;
 const clock = new THREE.Clock(); let tAcc = 0; const arrow = $('arrow'), distEl = $('dist');
-const tmp = new V3(), tmp2 = new V3(), camLook = new V3();
+const tmp = new V3(), tmp2 = new V3(), camLook = new V3(), tmpC = new THREE.Color();
 
 function step(dt) {
   tAcc += dt; const t = tAcc, free = S.started && !S.talking && !S.cine;
@@ -1170,11 +1181,12 @@ function step(dt) {
   sunSideS += (sunSide - sunSideS) * (1 - Math.exp(-dt * 0.6));
   sunAlt += (sunTarget - sunAlt) * (1 - Math.exp(-dt * sunRate * 0.6)); setSun(sunAlt);
   const p = clamp((ALT0 - sunAlt) / (ALT0 - 0.02), 0, 1), dusk = clamp((0.02 - sunAlt) / 0.14, 0, 1), vis = sstep(-0.1, 0.03, sunAlt), night = clamp((-0.12 - sunAlt) / 0.2, 0, 1);
-  for (const k of ['zen', 'up', 'mid', 'hor', 'glow']) { const key = 'u' + k[0].toUpperCase() + k.slice(1); U[key].value.copy(ST.A[k]).lerp(ST.B[k], p).lerp(ST.C[k], dusk).lerp(C(NIGHT[k]), night); }
+  { const L = LOOKS[nightLook], a = 1 - Math.exp(-dt * 2.2); for (const k of ['zen', 'up', 'mid', 'hor', 'glow']) LOOKC[k].lerp(tmpC.set(L.pal[k]), a); LOOKC.hemi.lerp(tmpC.set(L.hemi), a); LOOKC.ground.lerp(tmpC.set(L.ground), a); }
+  for (const k of ['zen', 'up', 'mid', 'hor', 'glow']) { const key = 'u' + k[0].toUpperCase() + k.slice(1); U[key].value.copy(ST.A[k]).lerp(ST.B[k], p).lerp(ST.C[k], dusk).lerp(LOOKC[k], night); }
   U.uSunVis.value = vis; U.uDusk.value = dusk; U.uTime.value = t;
   WU.uDeep.value.set('#1c8da3').lerp(C('#17407a'), dusk).lerp(C('#071433'), night); WU.uShallow.value.set('#7fe3cf').lerp(C('#8fa6e8'), dusk);
   scene.fog.color.copy(U.uHor.value); WU.uFog.value.copy(U.uHor.value);
-  hemi.color.copy(U.uUp.value).lerp(C('#ffffff'), 0.35); hemi.groundColor.set('#f2c98f').lerp(C('#6a4a8a'), dusk); hemi.intensity = lerp(1.1, 1.05, dusk); if (night > 0) { hemi.color.lerp(C('#7f93e6'), night); hemi.groundColor.lerp(C('#1a1d4a'), night); hemi.intensity = lerp(hemi.intensity, 0.9, night); }
+  hemi.color.copy(U.uUp.value).lerp(C('#ffffff'), 0.35); hemi.groundColor.set('#f2c98f').lerp(C('#6a4a8a'), dusk); hemi.intensity = lerp(1.1, 1.05, dusk); if (night > 0) { hemi.color.lerp(LOOKC.hemi, night); hemi.groundColor.lerp(LOOKC.ground, night); hemi.intensity = lerp(hemi.intensity, 0.9, night); }
   sunLight.intensity = 3 * sstep(-0.01, 0.07, sunAlt); sunLight.color.set('#ffe6b0').lerp(C('#ff9a4a'), p);
   sunLight.castShadow = sunAlt > 0.025; sunLight.position.copy(player.pos).addScaledVector(sunDir, 180); sunLight.target.position.copy(player.pos);
   const windows = sstep(0.1, 0.9, dusk); windowMats.forEach((w) => (w.emissiveIntensity = windows * 1.25));
