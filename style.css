@@ -1,4 +1,4 @@
-:root{--ink:#1f2f4d;--cream:#fff3dc;--gold:#ffcf6e;--teal:#4fc3bd;--glass:rgba(27,48,86,.74)}
+:root{--ink:#3a2a3c;--cream:#fff3dc;--gold:#e8b64a;--teal:#4fc3bd;--glass:rgba(58,42,60,.85)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:#f9b25c;color:var(--cream);font-family:'Cormorant Garamond',Georgia,serif;touch-action:none;user-select:none}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block}
@@ -22,7 +22,7 @@ button:hover{background:var(--ink);color:var(--cream)}
 #banner b{display:block;font:italic 500 40px 'Cormorant Garamond',serif;letter-spacing:.02em}
 #banner span{display:block;margin-top:2px;font:500 10px 'Montserrat',sans-serif;letter-spacing:.34em;text-transform:uppercase;border-top:1px solid rgba(255,243,220,.7);padding-top:8px}
 #quest{position:absolute;right:30px;top:26px;min-width:210px;padding:14px 18px 12px;background:linear-gradient(135deg,var(--glass),rgba(40,74,120,.55));border:1px solid rgba(255,243,220,.55);border-radius:3px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-#quest small{font:600 9px 'Montserrat',sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+#quest small{font:600 13px 'Montserrat',sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
 .gems{display:flex;gap:10px;margin:9px 0 8px}
 .gems i{width:16px;height:16px;transform:rotate(45deg);border:1px solid rgba(255,243,220,.7);background:rgba(255,255,255,.08);transition:.5s}
 .gems i.on{background:var(--c);box-shadow:0 0 12px var(--c);border-color:#fff}
@@ -30,12 +30,12 @@ button:hover{background:var(--ink);color:var(--cream)}
 #compass{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);text-align:center;opacity:.9}
 #arrow{width:0;height:0;margin:0 auto 4px;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:18px solid var(--gold);filter:drop-shadow(0 1px 4px rgba(0,0,0,.45));transition:transform .08s linear}
 #dist{font:500 10px 'Montserrat',sans-serif;letter-spacing:.28em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.6)}
-.keys{position:absolute;left:34px;bottom:26px;display:flex;flex-wrap:wrap;gap:6px 18px;max-width:560px;font:500 10px 'Montserrat',sans-serif;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.6);transition:opacity 2s}
-.keys.dim{opacity:.3}
-kbd{font:600 9px 'Montserrat',sans-serif;padding:3px 6px;border:1px solid rgba(255,243,220,.75);border-radius:2px;margin-right:4px;background:rgba(27,48,86,.35)}
+.keys{position:absolute;left:34px;bottom:26px;display:flex;flex-wrap:wrap;gap:6px 18px;max-width:620px;font:500 14px 'Montserrat',sans-serif;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.6);transition:opacity 2s}
+.keys.dim{opacity:.6}
+kbd{font:600 12px 'Montserrat',sans-serif;padding:3px 7px;border:1px solid rgba(255,243,220,.75);border-radius:2px;margin-right:4px;background:rgba(58,42,60,.6)}
 
-#dialog{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);width:min(820px,92vw);z-index:12;padding:30px 40px 24px;cursor:pointer;
-  background:linear-gradient(135deg,rgba(27,48,86,.88),rgba(46,86,138,.72));border:1px solid rgba(255,243,220,.7);border-radius:3px;box-shadow:0 14px 50px rgba(20,20,60,.4)}
+#dialog{position:fixed;left:50%;bottom:112px;transform:translateX(-50%);width:min(820px,92vw);z-index:12;padding:30px 40px 24px;cursor:pointer;
+  background:linear-gradient(135deg,rgba(58,42,60,.92),rgba(84,58,76,.8));border:1px solid rgba(255,243,220,.7);border-radius:3px;box-shadow:0 14px 50px rgba(20,20,60,.4)}
 #dialog .who{position:absolute;left:30px;top:-15px;padding:5px 18px;background:var(--cream);color:var(--ink);font:600 10px 'Montserrat',sans-serif;letter-spacing:.34em;text-transform:uppercase}
 #dialog .txt{font:italic 400 25px/1.4 'Cormorant Garamond',serif;min-height:70px}
 #dialog.narr .txt{text-align:center;font-style:normal;letter-spacing:.02em}
@@ -43,7 +43,7 @@ kbd{font:600 9px 'Montserrat',sans-serif;padding:3px 6px;border:1px solid rgba(2
 @keyframes bob{50%{transform:translateY(4px)}}
 #rise,#stick{display:none}
 .touch #rise{display:block;position:absolute;right:26px;bottom:34px;width:80px;height:80px;margin:0;padding:0;font-size:22px;letter-spacing:0;border-radius:50%;pointer-events:auto}
-.touch #stick{display:block;position:absolute;left:34px;bottom:44px;width:120px;height:120px;border-radius:50%;border:1px solid rgba(255,243,220,.7);background:rgba(27,48,86,.3)}
+.touch #stick{display:block;position:absolute;left:34px;bottom:44px;width:120px;height:120px;border-radius:50%;border:1px solid rgba(255,243,220,.7);background:rgba(58,42,60,.4)}
 .touch #stick div{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:var(--cream)}
 .touch .keys{display:none}
 

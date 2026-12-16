@@ -18,8 +18,8 @@ const pick = (a) => a[Math.floor(rnd() * a.length)];
 const $ = (id) => document.getElementById(id);
 
 /* sunset-era pastels: warm creams, apricots, seafoam, sky — pink is held back for after dark */
-const PAL = ['#fbeed5', '#ffd2a8', '#bfe8d3', '#bcdcf2', '#ffe69a', '#ffb394', '#d6c8ee', '#9fdcd4'];
-const ACCENT = ['#e8795a', '#2fb5ad', '#3d7fc4', '#f2a93b', '#8a6fc9'];
+const PAL = ['#fbeed5', '#ffd2a8', '#bfe8d3', '#bcdcf2', '#ffe69a', '#ffb394', '#cfe9e0', '#9fdcd4'];
+const ACCENT = ['#e8795a', '#2fb5ad', '#3d7fc4', '#f2a93b', '#2fb5ad'];
 const INK = 0x5b3a52;
 const LAND = { x0: -70, x1: 50, z0: -170, z1: 170 };
 
@@ -64,7 +64,7 @@ const NIGHT = { zen: '#04061a', up: '#0a1033', mid: '#141b4a', hor: '#262c66', g
 /* night looks: Midnight Noir / Miami Dusk / Gold Gatsby (blend into the night sky, fog and fill light) */
 const LOOKS = {
   midnight: { name: 'Midnight Noir', pal: NIGHT, hemi: '#7f93e6', ground: '#1a1d4a' },
-  dusk: { name: 'Miami Dusk', pal: { zen: '#1a0b34', up: '#35154f', mid: '#64236a', hor: '#b04a82', glow: '#d0668f' }, hemi: '#c18af0', ground: '#4a1f55' },
+  dusk: { name: 'Miami Dusk', pal: { zen: '#1d0c2a', up: '#3a1745', mid: '#6a2a52', hor: '#b85470', glow: '#e07a72' }, hemi: '#e9a8a0', ground: '#4d2440' },
   gatsby: { name: 'Gold Gatsby', pal: { zen: '#100d1a', up: '#1c1730', mid: '#392c3a', hor: '#6e4e36', glow: '#9a7040' }, hemi: '#d9b77a', ground: '#3a2a1a' },
 };
 let nightLook = 'midnight'; const LOOKC = { hemi: new THREE.Color(LOOKS.midnight.hemi), ground: new THREE.Color(LOOKS.midnight.ground) }; for (const k of ['zen', 'up', 'mid', 'hor', 'glow']) LOOKC[k] = new THREE.Color(NIGHT[k]);
@@ -256,7 +256,7 @@ function hotel(cx, cz, w, d, h, opts = {}) {
   const cream = toon(0xfff6e6), trim = pick(ACCENT), trim2 = pick(ACCENT.filter((n) => n !== trim));
   if (opts.detail !== false) {
     const floors = Math.floor(h / 3.4);
-    for (let f = 1; f < Math.min(floors, 5); f++) { const led = edged(new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.18, w + 0.5), cream)); led.position.set(x1 + 0.7, f * (h / floors) - 0.2, cz); g.add(led); const tube = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.12, w + 0.5), neon(f % 2 ? '#4fd8e8' : trim2)); tube.position.set(x1 + 1.42, f * (h / floors) - 0.2, cz); g.add(tube); }
+    for (let f = 1; f < Math.min(floors, 5); f++) { const led = edged(new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.18, w + 0.5), cream)); led.position.set(x1 + 0.7, f * (h / floors) - 0.2, cz); g.add(led); const tube = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.12, w + 0.5), neon(f % 2 ? '#5fe3cf' : trim2)); tube.position.set(x1 + 1.42, f * (h / floors) - 0.2, cz); g.add(tube); }
     const th = h * rr(0.35, 0.6), tw = w * rr(0.32, 0.45), td = d * rr(0.5, 0.7);
     const tower = edged(new THREE.Mesh(new THREE.BoxGeometry(td, th, tw), [endMat, endMat, roofMat, roofMat, sideMat, sideMat])); const tz = cz + rr(-w * 0.15, w * 0.15);
     tower.position.set(x1 - td / 2 - 0.5, h + th / 2, tz); g.add(tower);
@@ -278,11 +278,11 @@ function hotel(cx, cz, w, d, h, opts = {}) {
     for (let i = 0; i < cols; i++) { const pz = cz - (w * 0.8) / 2 + 0.4 + (i * (w * 0.8 - 0.8)) / (cols - 1); const pc = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 4.1, 10), cream); pc.position.set(x1 + 2.4, 2.1, pz); g.add(pc); }
     const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.35, w * 0.8), toon(trim)); stripe.position.set(x1 + 2.62, 4.05, cz); g.add(stripe);
     const awn = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.9, w * 0.8), toon(trim2)); awn.position.set(x1 + 2.6, 3.4, cz); g.add(awn);
-    if (Math.floor(Math.abs(cz) * 7) % 2) for (let k = 0; k < 3; k++) { const ring = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.06, 6, 20), neon(k % 2 ? '#4fd8e8' : trim2)); ring.rotation.y = Math.PI / 2; ring.position.set(x1 + 0.2, 5.6 + k * 1.2, cz - w / 2 + 1.1); g.add(ring); }
+    if (Math.floor(Math.abs(cz) * 7) % 2) for (let k = 0; k < 3; k++) { const ring = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.06, 6, 20), neon(k % 2 ? '#5fe3cf' : trim2)); ring.rotation.y = Math.PI / 2; ring.position.set(x1 + 0.2, 5.6 + k * 1.2, cz - w / 2 + 1.1); g.add(ring); }
     if (opts.club) {
-      const cw = w * 0.8, mq = signMat(signTexture(`Club ${nm}`, '#ff4f9a', 640, 180));
+      const cw = w * 0.8, mq = signMat(signTexture(`Club ${nm}`, '#ff6f6f', 640, 180));
       for (const sgn of [1, -1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 1.0), mq); m.position.set(x1 + 3.05, 3.0, cz + sgn * (cw / 2 - 0.2)); m.rotation.y = sgn > 0 ? 0 : Math.PI; g.add(m); const arm = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.5), toon(0xe8b64a)); arm.position.set(x1 + 2.6, 3.55, cz + sgn * (cw / 2 - 0.2)); g.add(arm); }
-      const gm = new THREE.MeshBasicMaterial({ color: 0xff4f9a, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }); CLUBGLOW.push(gm);
+      const gm = new THREE.MeshBasicMaterial({ color: 0xff6f6f, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }); CLUBGLOW.push(gm);
       const floor = new THREE.Mesh(new THREE.PlaneGeometry(cw, 3.4), gm); floor.position.set(x1 + 0.06, 2.0, cz); floor.rotation.y = Math.PI / 2; g.add(floor);
       MUSIC.push({ x: x1 + 2, z: cz, kind: 'club' }); CLUBS.push({ name: nm, x: x1 + 3.4, z: cz, h });
       const ropeM = toon(0xb3203f), goldM = toon(0xe8b64a);
@@ -292,8 +292,8 @@ function hotel(cx, cz, w, d, h, opts = {}) {
       }
       for (let k = 0; k < 10; k++) CROWD.push({ x: x1 + 3.95 + hash01(cz, k) * 0.5, z: cz - cw / 2 + 1.2 + (k / 9) * (cw - 2.4), ph: hash01(k, cz) * 6.28, dance: 0, ci: Math.floor(hash01(cz + 1, k) * 6), si: Math.floor(hash01(k, cz + 2) * 4) });
       for (let k = 0; k < 7; k++) CROWD.push({ x: x1 + 1.0 + hash01(cz + 3, k) * 1.4, z: cz - cw / 2 + 1 + hash01(k, cz + 4) * (cw - 2), ph: hash01(k, cz + 5) * 6.28, dance: 1, ci: Math.floor(hash01(cz + 6, k) * 6), si: Math.floor(hash01(k, cz + 7) * 4) });
-      const bm = new THREE.MeshBasicMaterial({ color: 0xff4f9a, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
-      for (let b = 0; b < 2; b++) { const m = bm.clone(); m.color.set(b ? '#4fd8e8' : '#ff4f9a'); const geo = new THREE.CylinderGeometry(2.2, 0.08, 70, 14, 1, true); geo.translate(0, 35, 0); const piv = new THREE.Group(); piv.position.set(tower.position.x, h + th + 0.4, tz); piv.add(new THREE.Mesh(geo, m)); g.add(piv); BEAMS.push({ piv, m, ph: b * 3.1 + hash01(cz, 9) * 6, sp: 0.5 + b * 0.2 }); }
+      const bm = new THREE.MeshBasicMaterial({ color: 0xff6f6f, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+      for (let b = 0; b < 2; b++) { const m = bm.clone(); m.color.set(b ? '#5fe3cf' : '#ff6f6f'); const geo = new THREE.CylinderGeometry(2.2, 0.08, 70, 14, 1, true); geo.translate(0, 35, 0); const piv = new THREE.Group(); piv.position.set(tower.position.x, h + th + 0.4, tz); piv.add(new THREE.Mesh(geo, m)); g.add(piv); BEAMS.push({ piv, m, ph: b * 3.1 + hash01(cz, 9) * 6, sp: 0.5 + b * 0.2 }); }
     }
     if (opts.quest) QUEST_ROOF = { x: tower.position.x, y: h + th + 5.5, z: tz };
   }
@@ -435,7 +435,7 @@ const LH = { z0: -170, z1: -286 }; let spawnTapTap = () => {}; const LHMURAL = [
     }
     const fruit = new THREE.InstancedMesh(new THREE.SphereGeometry(0.17, 10, 8), toon(0xffffff), crates.length); crates.forEach(([x, y, zz, col], k) => { fruit.setMatrixAt(k, new THREE.Matrix4().makeTranslation(x, y, zz)); fruit.setColorAt(k, C(col)); }); g.add(fruit);
     for (let k = 0; k < 9; k++) CROWD.push({ x: X0 + 12 + hash01(k, 3) * 2.4, z: cz - 3 + hash01(3, k) * 6, ph: hash01(k, 7) * 6.28, dance: 1, ci: Math.floor(hash01(k, 11) * 6), si: Math.floor(hash01(11, k) * 4) });
-    for (let k = 0; k < 28; k++) { const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.1, 6, 5), neon(pick(['#ffd27a', '#ff8fb3', '#7de3e0']))); bulb.position.set(X0 + 1 + (k / 27) * (Wd - 2), 4.1 - Math.sin(Math.PI * k / 27) * 0.01 + (k % 2) * 0.12, cz + Math.sin(k) * 4); g.add(bulb); }
+    for (let k = 0; k < 28; k++) { const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.1, 6, 5), neon(pick(['#ffd27a', '#ff9a7a', '#7de3e0']))); bulb.position.set(X0 + 1 + (k / 27) * (Wd - 2), 4.1 - Math.sin(Math.PI * k / 27) * 0.01 + (k % 2) * 0.12, cz + Math.sin(k) * 4); g.add(bulb); }
     MUSIC.push({ x: (X0 + X1) / 2, z: cz, kind: 'market' });
     shadowed(g); scene.add(g); colliders.push({ x0: X0 - 0.5, x1: X1 + 0.5, z0: mz0, z1: mz1, h: 0 });
   }
@@ -463,7 +463,7 @@ const PEOPLE = (() => {
   const torso = I(new THREE.CapsuleGeometry(0.2, 0.42, 4, 10)), lower = I(new THREE.CylinderGeometry(0.17, 0.3, 0.62, 12)), head = I(new THREE.SphereGeometry(0.17, 12, 10)), arms = I(new THREE.CapsuleGeometry(0.06, 0.55, 3, 6), n * 2);
   const hatGeo = mergeGeometries([new THREE.CylinderGeometry(0.15, 0.17, 0.14, 14).translate(0, 0.07, 0), new THREE.CylinderGeometry(0.34, 0.34, 0.02, 20)]); const hat = I(hatGeo);
   const tie = I(new THREE.BoxGeometry(0.06, 0.22, 0.03)), pearls = I(new THREE.TorusGeometry(0.15, 0.018, 6, 18)), sash = I(new THREE.BoxGeometry(0.46, 0.07, 0.42));
-  const lin = ['#fffdf7', '#f7f1e3', '#eee6d2', '#fff9ec'].map((x) => C(x)), acc = ['#ffb3c7', '#9fe3dc', '#ffd27a', '#c9b6ff'].map((x) => C(x)), sk = ['#f1c9a5', '#d9a074', '#a8714a', '#7a4a2e'].map((x) => C(x));
+  const lin = ['#fffdf7', '#f7f1e3', '#eee6d2', '#fff9ec'].map((x) => C(x)), acc = ['#ff8a6a', '#9fe3dc', '#ffd27a', '#9fe3cf'].map((x) => C(x)), sk = ['#f1c9a5', '#d9a074', '#a8714a', '#7a4a2e'].map((x) => C(x));
   CROWD.forEach((p, i) => {
     p.t = hash01(i, 5) < 0.5 ? 0 : 1; p.hat = hash01(i, 9) < (p.t ? 0.85 : 0.4); const L = lin[(i + p.ci) % 4];
     torso.setColorAt(i, L); lower.setColorAt(i, lin[(i + 1) % 4]); head.setColorAt(i, sk[p.si]); hat.setColorAt(i, lin[(i + 2) % 4]); arms.setColorAt(i * 2, L); arms.setColorAt(i * 2 + 1, L);
@@ -502,7 +502,7 @@ palms.castShadow = true; palms.receiveShadow = true; scene.add(palms);
 /* ═════════════════════════════ beach, lamps, fountain ═════════════════════════════ */
 const TOWERS = [];
 (function beach() {
-  const colors = ['#ffb394', '#9fdcd4', '#ffe69a', '#bcdcf2', '#d6c8ee'];
+  const colors = ['#ffb394', '#9fdcd4', '#ffe69a', '#bcdcf2', '#cfe9e0'];
   for (let z = -140, i = 0; z < 160; z += 36, i++) {
     const c = colors[i % colors.length], g = new THREE.Group(), wood = toon(0xfff6e6), body = toon(c);
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 2.4, 8), wood); l.position.set(a * 1.1, 1.2, b * 1.1); g.add(l); });
@@ -657,7 +657,7 @@ function makeCrystal(colHex, size = 1) {
   const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: col, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false })); halo.scale.setScalar(5 * size); g.add(halo);
   g.userData = { m, core, halo }; return g;
 }
-const altarCrystal = makeCrystal('#cfc6e8', 2.4); altarCrystal.position.y = 5.1; altar.group.add(altarCrystal);
+const altarCrystal = makeCrystal('#cfeee6', 2.4); altarCrystal.position.y = 5.1; altar.group.add(altarCrystal);
 const altarBeam = (() => { const g = new THREE.Group(); for (let i = 0; i < 2; i++) { const p = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 70), new THREE.MeshBasicMaterial({ map: BEAMTEX, color: C('#ffe08a'), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false })); p.position.y = 35; p.rotation.y = i * Math.PI / 2; g.add(p); } g.position.y = 1; altar.group.add(g); return g; })();
 
 /* ═════════════════════════════ boats + gulls ═════════════════════════════ */
@@ -722,7 +722,7 @@ const maren0 = { skirtGeo: skirt.children[0].geometry };
 const jacketGeo = new THREE.LatheGeometry([[0.02, 0.66], [0.2, 0.68], [0.23, 0.92], [0.2, 1.14], [0.205, 1.3], [0.1, 1.38]].map(([x, y]) => new THREE.Vector2(x, y)), 28);
 const shades = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.034, 0.03), MR.shade); shades.position.set(0, 1.565, 0.096); shades.visible = false; hero.add(shades);
 const stache = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.012, 0.02), MR.hair); stache.position.set(0, 1.51, 0.098); stache.visible = false; hero.add(stache);
-const PEARL = toon('#fffaf0', { emissive: C('#ffffff'), emissiveIntensity: 0.25 }), GOLDM = toon('#ffcf6e', { emissive: C('#ffb347'), emissiveIntensity: 0.3 }), PINK = toon('#ffb3c7');
+const PEARL = toon('#fffaf0', { emissive: C('#ffffff'), emissiveIntensity: 0.25 }), GOLDM = toon('#ffcf6e', { emissive: C('#ffb347'), emissiveIntensity: 0.3 }), PINK = toon('#ff8a6a');
 const marenOnly = [], rafaelOnly = [];
 (() => {
   const add = (m, arr) => { hero.add(m); arr.push(m); return m; };
@@ -791,17 +791,17 @@ function makeCar({ body, trim, fins = 1, len = 4.6, canopy = false, name }) {
   box(W * 1.04, 0.16, 0.16, chrome, 0, 0.42, L / 2 + 0.06); box(W * 1.04, 0.16, 0.16, chrome, 0, 0.42, -L / 2 - 0.06); box(W * 0.5, 0.2, 0.05, dark, 0, 0.62, L / 2 + 0.01);
   const orn = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.24, 6), toon('#e8b64a')); orn.rotation.x = Math.PI / 2; orn.position.set(0, 1.05, L / 2 - 0.1); g.add(orn);
   for (const [x, z] of [[-1, 0.3], [1, 0.3], [-1, -0.3], [1, -0.3]]) { const w = wheelPiece(0.4, 0.26, dark, chrome); w.position.set(x * (W / 2 + 0.02), 0.4, z * L); g.add(w); wheels.push(w); }
-  if (canopy) { const c = new THREE.Mesh(new THREE.ConeGeometry(1.9, 0.5, 12, 1, true), toon('#fff6e6', { side: THREE.DoubleSide })); c.position.set(0, 2.5, -0.2); g.add(c); const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.5, 6), chrome); pole.position.set(0, 1.75, -0.2); g.add(pole); const tip = new THREE.Mesh(new THREE.ConeGeometry(1.92, 0.12, 12, 1, true), toon('#ff8fb3', { side: THREE.DoubleSide })); tip.position.set(0, 2.62, -0.2); g.add(tip); }
+  if (canopy) { const c = new THREE.Mesh(new THREE.ConeGeometry(1.9, 0.5, 12, 1, true), toon('#fff6e6', { side: THREE.DoubleSide })); c.position.set(0, 2.5, -0.2); g.add(c); const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.5, 6), chrome); pole.position.set(0, 1.75, -0.2); g.add(pole); const tip = new THREE.Mesh(new THREE.ConeGeometry(1.92, 0.12, 12, 1, true), toon('#ff9a7a', { side: THREE.DoubleSide })); tip.position.set(0, 2.62, -0.2); g.add(tip); }
   return { g, wheels, type: 'car', name, max: 32, acc: 1.3, turn: 1.25, seatX: -0.45, seatY: -0.32, seatZ: -0.15 };
 }
-addVeh(makeCar({ body: '#ff8fb3', trim: '#fff6e6', fins: 1.3, name: 'flamingo fin cruiser' }), 3, 24, Math.PI);
+addVeh(makeCar({ body: '#ff9a7a', trim: '#fff6e6', fins: 1.3, name: 'flamingo fin cruiser' }), 3, 24, Math.PI);
 addVeh(makeCar({ body: '#fff6e6', trim: '#e8b64a', fins: 0.4, len: 5.1, name: 'ivory gold coupe' }), -4.6, -22, 0);
 addVeh(makeCar({ body: '#8fe3cf', trim: '#fff6e6', fins: 0.9, canopy: true, name: 'seafoam parade car' }), -4.6, 78, 0);
 addVeh(makeCar({ body: '#1fa58a', trim: '#e8b64a', fins: 0.2, len: 4.8, name: 'teal lowrider' }), 3, -62, Math.PI);
 addVeh(makeBike('#fff1d6', '#1fa58a', 'cream cruiser bike'), 11, 28, 1.2);
-addVeh(makeBike('#ffb3c7', '#fff6e6', 'rose cruiser bike'), -6.6, 8, 0.3);
+addVeh(makeBike('#ff8a6a', '#fff6e6', 'rose cruiser bike'), -6.6, 8, 0.3);
 addVeh(makeBike('#9fe3dc', '#e86a4a', 'mint cruiser bike'), -6.6, -42, 3.0);
-addVeh(makeBike('#c9b6ff', '#ffd27a', 'lilac cruiser bike'), 10, -78, 1.6);
+addVeh(makeBike('#9fe3cf', '#ffd27a', 'lilac cruiser bike'), 10, -78, 1.6);
 spawnTapTap();
 let pressE = false;
 function rideStep(dt, ix, iz, run) {
@@ -1159,7 +1159,7 @@ function step(dt) {
   /* altar */
   if (S.ready && !S.ritual) altarCharge = Math.min(1, altarCharge + dt * 0.4);
   altarCrystal.position.y = 5.1 + Math.sin(t * 1.2) * 0.25; altarCrystal.userData.m.rotation.y = t * 0.5;
-  const ac = C('#cfc6e8').lerp(C('#ffd36a'), altarCharge); altarCrystal.userData.m.material.color.copy(ac); altarCrystal.userData.m.material.emissive.copy(ac); altarCrystal.userData.halo.material.color.copy(ac); altarCrystal.userData.halo.material.opacity = 0.25 + altarCharge * 0.6;
+  const ac = C('#cfeee6').lerp(C('#ffd36a'), altarCharge); altarCrystal.userData.m.material.color.copy(ac); altarCrystal.userData.m.material.emissive.copy(ac); altarCrystal.userData.halo.material.color.copy(ac); altarCrystal.userData.halo.material.opacity = 0.25 + altarCharge * 0.6;
   altarBeam.children.forEach((p) => { p.material.opacity = altarCharge * 0.4; });
   if (S.ready && !S.ritual && free && Math.hypot(player.pos.x - ALTAR.x, player.pos.z - ALTAR.z) < 7 && player.pos.y < 14) startRitual();
   else if (!S.ready && free && S.warned < t && Math.hypot(player.pos.x - ALTAR.x, player.pos.z - ALTAR.z) < 8) { S.warned = t + 25; talk([{ who: VOICE, t: 'Not yet… the shards of dusk are still scattered along the shore.' }]); }
@@ -1193,7 +1193,7 @@ function step(dt) {
   neonMats.forEach((n) => { n.m.color.set(n.hex).multiplyScalar(n.sign ? lerp(0.95, 1.9, dusk) : lerp(0.95, 2.4, dusk)); });
   lampGlobeMat.color.set('#fff3d6').lerp(C('#ffd27a').multiplyScalar(2.2), dusk); lampHaloMat.opacity = dusk * 0.9;
   heroLight.intensity = 7 * Math.max(night, dusk * 0.5); heroLight.position.set(player.pos.x + Math.sin(player.face) * 1.6 + Math.cos(player.face) * 0.6, player.pos.y + 2.4, player.pos.z + Math.cos(player.face) * 1.6 - Math.sin(player.face) * 0.6);
-  LHMURAL.forEach((m) => m.color.setScalar(lerp(1, 0.38, Math.max(dusk * 0.45, night))));
+  LHMURAL.forEach((m) => m.color.setScalar(lerp(1, 0.6, Math.max(dusk * 0.45, night))));
   bloom.strength = lerp(0.2, 0.5, dusk); updateCrowd(t, dusk);
 
   /* camera */
