@@ -719,7 +719,8 @@ shadowed(hero, true, false);
 const MR = { suit: toon('#f7f3ea', { side: THREE.DoubleSide, map: PIN }), shoe: toon('#2b2230'), skin: toon('#c98f62'), hair: toon('#1d1620'), shade: new THREE.MeshBasicMaterial({ color: 0x121018 }) };
 const MARENSKIRT = skirt.material;
 const maren0 = { skirtGeo: skirt.children[0].geometry };
-const jacketGeo = new THREE.LatheGeometry([[0.02, 0.66], [0.2, 0.68], [0.23, 0.92], [0.2, 1.14], [0.205, 1.3], [0.1, 1.38]].map(([x, y]) => new THREE.Vector2(x, y)), 28);
+/* short jacket: hem at the hip (was knee-length), straight chest, flat squared shoulder line */
+const jacketGeo = new THREE.LatheGeometry([[0.02, 0.86], [0.215, 0.88], [0.225, 1.0], [0.2, 1.14], [0.215, 1.28], [0.225, 1.33], [0.1, 1.37]].map(([x, y]) => new THREE.Vector2(x, y)), 28);
 const shades = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.034, 0.03), MR.shade); shades.position.set(0, 1.565, 0.096); shades.visible = false; hero.add(shades);
 const stache = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.012, 0.02), MR.hair); stache.position.set(0, 1.51, 0.098); stache.visible = false; hero.add(stache);
 const PEARL = toon('#fffaf0', { emissive: C('#ffffff'), emissiveIntensity: 0.25 }), GOLDM = toon('#ffcf6e', { emissive: C('#ffb347'), emissiveIntensity: 0.3 }), PINK = toon('#ff8a6a');
@@ -739,6 +740,9 @@ const marenOnly = [], rafaelOnly = [];
     const disc = add(new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.021, 0.008, 14), GOLDM), rafaelOnly); disc.rotation.x = Math.PI / 2; disc.position.set(-0.105, 1.262, 0.208);
     const stone = add(new THREE.Mesh(new THREE.SphereGeometry(0.009, 8, 6), toon('#2fb5ad')), rafaelOnly); stone.position.set(-0.105, 1.262, 0.215);
     for (let r = 0; r < 6; r++) { const ray = add(new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.012, 0.006), GOLDM), rafaelOnly); const an = (r / 6) * Math.PI * 2; ray.position.set(-0.105 + Math.sin(an) * 0.027, 1.262 + Math.cos(an) * 0.027, 0.208); ray.rotation.z = -an; } }
+  { /* squared shoulders: structured pads that stick out past the arm line, plus a cream hem trim on the short jacket */
+    const pad = add(outlined(new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.07, 0.25), MR.suit)), rafaelOnly); pad.position.set(0, 1.335, 0);
+    const trim = add(new THREE.Mesh(new THREE.TorusGeometry(0.221, 0.007, 5, 28), toon('#e8b64a')), rafaelOnly); trim.rotation.x = Math.PI / 2; trim.position.y = 0.885; }
   const crown = add(new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.095, 0.085, 16), toon('#fff1d6')), rafaelOnly); crown.position.set(0, 1.69, 0);
   const brim = add(new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.008, 22), toon('#fff1d6')), rafaelOnly); brim.position.set(0, 1.645, 0);
   const hb = add(new THREE.Mesh(new THREE.CylinderGeometry(0.096, 0.096, 0.02, 16), PINK), rafaelOnly); hb.position.set(0, 1.66, 0);
