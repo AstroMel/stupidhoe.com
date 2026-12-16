@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>South Beach, 1990 — untitled</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="banner"><b>South Beach</b><span>Ocean Drive · Summer, 1990</span></div>
+  <div id="quest">
+    <small>Shards of Dusk</small>
+    <div class="gems"><i></i><i></i><i></i><i></i></div>
+    <p id="obj"></p>
+  </div>
+  <div id="hint"></div>
+  <div id="clock">12:00 PM</div>
+  <div id="compass"><div id="arrow"></div><span id="dist"></span></div>
+  <div class="keys">
+    <span><kbd>W A S D</kbd> walk</span><span><kbd>Shift</kbd> run</span><span><kbd>Space</kbd> float</span><span><kbd>C</kbd> sink</span><span>drag · look</span><span><kbd>E</kbd> ride</span><span><kbd>M</kbd> music</span>
+  </div>
+  <button id="rise" aria-label="Float">▲</button>
+  <div id="stick"><div></div></div>
+</div>
+
+<div id="dialog" class="hidden"><div class="who"></div><p class="txt"></p><span class="next">▾</span></div>
+
+<div id="start">
+  <div class="sunmark"></div>
+  <p class="small">South Beach · 1990</p>
+  <div class="pick"><button data-c="maren" class="on"><b>Maren</b><small>the dreamer with the brand</small></button><button data-c="rafael"><b>Rafael</b><small>self-made builder of the shoreline</small></button></div>
+  <button id="go">Begin</button>
+</div>
+
+<div id="end" class="hidden">
+  <p class="small">South Beach · 1990</p>
+  <h2>Fin.</h2>
+  <p class="small">After this, the beach keeps Miami time — sunrise, noon, and midnight.</p>
+  <button id="stay">Wander on</button>
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
