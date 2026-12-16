@@ -735,6 +735,10 @@ const marenOnly = [], rafaelOnly = [];
   const vest = add(new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.2, 0.008), toon('#e9b6a4')), rafaelOnly); vest.position.set(0, 1.2, 0.202);
   const ps = add(new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.03, 0.012), PINK), rafaelOnly); ps.position.set(0.11, 1.27, 0.205);
   const chain = add(new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.005, 4, 14, Math.PI), GOLDM), rafaelOnly); chain.position.set(0, 1.07, 0.207); chain.rotation.z = Math.PI;
+  { /* brass lapel pin: sunburst disc with a teal stone, on the left lapel (opposite the pocket square) */
+    const disc = add(new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.021, 0.008, 14), GOLDM), rafaelOnly); disc.rotation.x = Math.PI / 2; disc.position.set(-0.105, 1.262, 0.208);
+    const stone = add(new THREE.Mesh(new THREE.SphereGeometry(0.009, 8, 6), toon('#2fb5ad')), rafaelOnly); stone.position.set(-0.105, 1.262, 0.215);
+    for (let r = 0; r < 6; r++) { const ray = add(new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.012, 0.006), GOLDM), rafaelOnly); const an = (r / 6) * Math.PI * 2; ray.position.set(-0.105 + Math.sin(an) * 0.027, 1.262 + Math.cos(an) * 0.027, 0.208); ray.rotation.z = -an; } }
   const crown = add(new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.095, 0.085, 16), toon('#fff1d6')), rafaelOnly); crown.position.set(0, 1.69, 0);
   const brim = add(new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.008, 22), toon('#fff1d6')), rafaelOnly); brim.position.set(0, 1.645, 0);
   const hb = add(new THREE.Mesh(new THREE.CylinderGeometry(0.096, 0.096, 0.02, 16), PINK), rafaelOnly); hb.position.set(0, 1.66, 0);
