@@ -3,52 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Pearl Pony — Miami Beach, 1990</title>
-<meta name="description" content="A dreamy 3D browser game set on a pastel, neon-lit Miami Beach in 1990.">
+<title>South Beach, 1990 — untitled</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">
-{ "imports": {
-  "three": "./vendor/three/three.module.js",
-  "three/addons/": "./vendor/three/addons/"
-} }
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
 </script>
 </head>
 <body>
 <canvas id="c"></canvas>
 
 <div id="hud" class="hidden">
-  <div class="brand">Pearl Pony <span>Miami Beach · 1990</span></div>
-  <div class="count"><i>✦</i> <b id="n">0</b><u> / 12</u><small>dream pearls</small></div>
-  <div id="compass"><div id="arrow"></div><span id="dist"></span></div>
-  <div id="toast"></div>
-  <div class="keys">
-    <p><kbd>W A S D</kbd> glide &nbsp; <kbd>Space</kbd> rise &nbsp; <kbd>C</kbd> sink &nbsp; <kbd>Shift</kbd> swift</p>
-    <p>drag to look · scroll to zoom · <kbd>M</kbd> music</p>
+  <div id="banner"><b>South Beach</b><span>Ocean Drive · Summer, 1990</span></div>
+  <div id="quest">
+    <small>Shards of Dusk</small>
+    <div class="gems"><i></i><i></i><i></i><i></i></div>
+    <p id="obj"></p>
   </div>
-  <button id="rise" aria-label="Rise">✦</button>
+  <div id="compass"><div id="arrow"></div><span id="dist"></span></div>
+  <div class="keys">
+    <span><kbd>W A S D</kbd> walk</span><span><kbd>Shift</kbd> run</span><span><kbd>Space</kbd> float</span><span><kbd>C</kbd> sink</span><span>drag · look</span><span><kbd>M</kbd> music</span>
+  </div>
+  <button id="rise" aria-label="Float">▲</button>
   <div id="stick"><div></div></div>
 </div>
 
+<div id="dialog" class="hidden"><div class="who"></div><p class="txt"></p><span class="next">▾</span></div>
+
 <div id="start">
-  <div class="card">
-    <p class="eyebrow">Miami Beach · Summer 1990</p>
-    <h1>Pearl Pony</h1>
-    <p class="sub">Golden hour over the art deco strip. Drift down Ocean Drive, rise over the rooftops and gather twelve dream pearls before the neon wakes up.</p>
-    <button id="go">Enter the dream</button>
-    <p class="fine">Best with headphones · desktop or touch</p>
-  </div>
+  <div class="sunmark"></div>
+  <p class="small">South Beach · 1990</p>
+  <button id="go">Begin</button>
 </div>
 
 <div id="end" class="hidden">
-  <div class="card">
-    <p class="eyebrow">Night falls on the coast</p>
-    <h1>All twelve, glowing.</h1>
-    <p class="sub">The neon is awake now. Stay as long as you like — the city is yours.</p>
-    <button id="stay">Keep drifting</button>
-  </div>
+  <p class="small">South Beach · 1990</p>
+  <h2>Fin.</h2>
+  <button id="stay">Wander on</button>
 </div>
 <script type="module" src="game.js"></script>
 </body>
