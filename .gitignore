@@ -1,0 +1,6 @@
+# Source PDFs are copyrighted/licensed: cite them, never commit them
+*.pdf
+# Local agent config; the committed copy of the voice guide is docs/BRAND_VOICE.md
+.claude/
+node_modules/
+.DS_Store
