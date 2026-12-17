@@ -16,7 +16,7 @@ No Gemini branch existed when the owner asked for the review to happen now, so *
 
 **Unverified**: the skills have not been used in a real stream; the moderation policy and the open/closed audience table are our design decisions, not the authors'. Skills do not configure any chat platform.
 
-**Not done from `docs/GEMINI_KICKOFF.md`**: art pass, `docs/ART_NOTES.md`, `docs/AUDIO_BRIEF.md`.
+**Also done from `docs/GEMINI_KICKOFF.md` (by Claude)**: `docs/ART_NOTES.md`, `docs/AUDIO_BRIEF.md`, and a small art pass: grayscale flagstone floors in the hall and courtyard and a speckled linoleum floor in the archive (`js/world/surfaces.js`; they multiply token colors, so the palette is unchanged). Checked in headless screenshots; no console errors. **Still open for Gemini or a human**: wall and banner detail, ceiling and cabinet surfaces, any audio additions beyond the brief, and a real-GPU look (software renderer only so far).
 
 **Open questions for the owner**
 1. The Gate is named "Black Sun". That is also a real extremist symbol (Goodrick-Clarke, *Black Sun*, is on the reading list). The glyph is invented and the name is the trope being critiqued, but a sensitivity reviewer should decide whether the name stays.

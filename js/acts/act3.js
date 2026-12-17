@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { World, canvasTex } from '../core/world.js';
+import { speckleTex } from '../world/surfaces.js';
 import { pickInteract } from '../core/interact.js';
 import { sfx, setBed } from '../core/audio.js';
 import { SCRIPT } from '../../content/script.js';
@@ -18,6 +19,7 @@ export function createAct3(G) {
   const panelM = new THREE.MeshStandardMaterial({ color: C('fluor'), emissive: C('fluor'), emissiveIntensity: 1.8 });
 
   const L = 76, z0 = 4, zc = z0 - L / 2;
+  floorM.map = speckleTex(10, L, 11);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(10, L), floorM); floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, zc); world.root.add(floor);
   world.box(0, 3.4, zc, 10.4, 0.3, L, ceilM, { solid: false });
   world.box(-5.5, 0, zc, 1, 3.7, L, wallM); world.box(5.5, 0, zc, 1, 3.7, L, wallM); world.box(0, 0, z0 + 0.5, 10, 3.7, 1, wallM); world.box(0, 0, z0 - L - 0.5, 10, 3.7, 1, wallM);

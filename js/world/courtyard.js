@@ -1,10 +1,12 @@
 import * as THREE from 'three';
+import { flagstoneTex } from './surfaces.js';
 
 /** Rain-lashed castle courtyard. x -16..16, z -2.5..34. Castle facade/towers are shared with hall.js. */
 export function buildCourtyard(world, B) {
   const c = { lamps: [] };
   const stone = world.mat(B.num('pulp-storm')), wall = world.mat(B.num('pulp-slate')), dark = world.mat(B.num('pulp-night')), wood = world.mat(0x2a2338);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(32, 37), stone); floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, 15.5); world.root.add(floor);
+  const floorM = new THREE.MeshStandardMaterial({ color: B.num('pulp-storm'), map: flagstoneTex(8, 9, 5), roughness: 0.92, flatShading: true });
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(32, 37), floorM); floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, 15.5); world.root.add(floor);
   const grid = new THREE.GridHelper(36, 36, B.num('pulp-night'), B.num('pulp-night')); grid.position.set(0, 0.01, 15.5); grid.scale.set(32 / 36, 1, 1); grid.material.transparent = true; grid.material.opacity = 0.6; world.root.add(grid);
   world.box(-16.6, 0, 15.5, 1.2, 6, 38, wall); world.box(16.6, 0, 15.5, 1.2, 6, 38, wall); world.box(0, 0, 34.6, 34, 6, 1.2, wall);
   for (const s of [-1, 1]) { world.cyl(s * 14.5, 0, -3, 2.7, 15, wall, { seg: 10 }); const roof = new THREE.Mesh(new THREE.ConeGeometry(3.3, 4, 10), dark); roof.position.set(s * 14.5, 17, -3); world.root.add(roof); }

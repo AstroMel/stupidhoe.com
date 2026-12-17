@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { canvasTex } from '../core/world.js';
+import { flagstoneTex } from './surfaces.js';
 
 /** Invented occult glyph: a ring eclipsed by a slash. Deliberately NOT any real-world hate symbol. */
 export function glyphTexture(B, ink = '#46b6ff', bg = '#2a1f45') {
@@ -35,7 +36,8 @@ export function buildHall(world, B) {
   h.stone = stone; h.wall = wall;
 
   // floor + ceiling + grid seams
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(26, 28), stone); floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, -16.5); world.root.add(floor);
+  const floorM = new THREE.MeshStandardMaterial({ color: B.num('pulp-storm'), map: flagstoneTex(6, 7, 3), roughness: 0.92, flatShading: true });
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(26, 28), floorM); floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, -16.5); world.root.add(floor);
   const grid = new THREE.GridHelper(28, 14, B.num('pulp-night'), B.num('pulp-night')); grid.position.set(0, 0.01, -16.5); grid.scale.set(26 / 28, 1, 1); grid.material.transparent = true; grid.material.opacity = 0.5; world.root.add(grid);
   world.box(0, 10, -16.5, 27, 1, 29, dark, { solid: false });
   world.box(0, 0.02, -16.5, 3.2, 0.04, 26.4, cloth, { solid: false });
