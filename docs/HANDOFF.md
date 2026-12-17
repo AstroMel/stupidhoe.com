@@ -12,6 +12,8 @@ Append an entry every time an agent (Claude, Gemini, human) stops. Format: **who
 
 **Verified**: scripted headless-Chromium playthrough Act I → II → III → end screen; no console errors. (Software renderer ≈ 4 fps, so animation timing was not judged.)
 
+**Figma brand kit**: https://www.figma.com/design/N2Wzn5bCefNHd7fY4eahov (file "ALIBI — Brand Kit"). Collections: `Primitives` (17 colors), `Skin Pulp`, `Skin Ledger` (bg/surface/fg/accent/accent-alt/line/radius, aliased to primitives), `Space` (xs..xl). 8 text styles (Pulp/*, Ledger/*). Page "Brand Kit": palettes, type specimens, HUD + plaque samples, rules. The Starter plan allows only 1 mode per collection, so the two skins are two collections instead of one two-mode collection; on a paid plan merge them into one `Skin` collection with Pulp/Ledger modes. **Not visually checked**: the Figma tool-call limit ran out before the final screenshot. Code syntax on variables is `var(--bg)` etc. and matches the CSS vars loaded from `design/tokens.json`.
+
 **Unverified**: real-GPU framerate; mobile touch controls; audio (can't be heard in headless); Google Fonts rendering (sandbox has no font access, fallbacks were shown).
 
 **Next (suggested split)**

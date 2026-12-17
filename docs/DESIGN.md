@@ -66,7 +66,7 @@ flowchart LR
 ```
 
 ## Look (brand kit)
-Tokens in `design/tokens.json` (importable to Figma). Palette deliberately avoids the red/black/white triad.
+Tokens in `design/tokens.json` (importable to Figma). Figma brand kit: https://www.figma.com/design/N2Wzn5bCefNHd7fY4eahov (variables mirror the tokens; keep them in sync by hand when `tokens.json` changes). Palette deliberately avoids the red/black/white triad.
 - **Pulp "Storm & Sulfur":** night `#0b0e1a`, storm `#1b2140`, slate `#2a3150`, **thule `#46b6ff`** (the supernatural), thule-glow `#9be3ff`, **sulfur `#f0b13c`** (human firelight), ember `#e0703a`, violet `#6a4aa0`, bone `#ece0c4`.
 - **Ledger "Fluorescent & Paper":** paper `#d9d4c3`, ink `#2b2f33`, filing `#7d8a80`, linoleum `#8f968c`, fluor `#e8efe4`, rule `#9aa39b`, **stamp `#3d5a73`** (single accent), dust `#b9b6a8`.
 - **Type:** pulp = Bebas Neue (display) + Special Elite (body); ledger = Source Serif 4 (display) + IBM Plex Mono (body).
