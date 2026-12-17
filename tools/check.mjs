@@ -59,7 +59,23 @@ for (const group of ['act2.exhibits', 'act3.drawers']) {
 // 5. Source PDFs must never be tracked -----------------------------------------------------------------
 try { const tracked = execSync('git ls-files', { cwd: root }).toString().split('\n'); for (const f of tracked) if (/\.pdf$/i.test(f)) fail(`PDF is tracked in git (copyright/licence): ${f}`); } catch { warn('git not available; skipped PDF check'); }
 
+// 6. Project skills (.claude/skills/*/SKILL.md) -----------------------------------------------------
+let skillCount = 0;
+try {
+  for (const d of readdirSync(join(root, '.claude/skills'))) {
+    const p = join('.claude/skills', d, 'SKILL.md'); let t; try { t = read(p); } catch { fail(`${p}: missing SKILL.md`); continue; }
+    skillCount++;
+    const fm = t.match(/^---\nname: ([^\n]+)\ndescription: ([^\n]+)\n---\n/);
+    if (!fm) { fail(`${p}: needs frontmatter with name and a one-line description`); continue; }
+    if (fm[1].trim() !== d) fail(`${p}: name "${fm[1]}" must match folder "${d}"`);
+    if (fm[2].length < 40) fail(`${p}: description too short to trigger on`);
+    if (!/Consalvo & Phelps[^\n]{0,40}\bpp?\. ?\d/.test(t) && !/\(p{1,2}\. ?\d/.test(t)) fail(`${p}: no page cite`);
+    for (const q of t.matchAll(/“([^”]+)”/g)) if (q[1].split(/\s+/).length > 15) fail(`${p}: quote longer than 15 words`);
+    for (const [re, why] of BANNED) if (re.test(t)) fail(`${p}: ${why}`);
+  }
+} catch { warn('no .claude/skills folder; skipped skills check'); }
+
 for (const w of warns) console.log('warn  ' + w);
 for (const f of fails) console.log('FAIL  ' + f);
-console.log(fails.length ? `\n${fails.length} problem(s).` : `\nOK — tokens, css refs, ${jsFiles.length} JS files, ${strings.length} strings, exhibits/drawers all pass.`);
+console.log(fails.length ? `\n${fails.length} problem(s).` : `\nOK — tokens, css refs, ${jsFiles.length} JS files, ${strings.length} strings, exhibits/drawers, ${skillCount} skills all pass.`);
 process.exit(fails.length ? 1 : 0);

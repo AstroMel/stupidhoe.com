@@ -91,7 +91,7 @@ export const SCRIPT = {
       },
       {
         id: 'teller', kicker: 'DRAWER 3 / 5', title: 'WHO IS LEFT TO TELL IT',
-        body: 'The only games that depict the destruction of European Jews are made by neo-Nazis, as hate. Hayton warns of the danger in leaving the Holocaust to them: they gain control of the terms of debate, and of the past.',
+        body: 'Almost no mainstream game shows the Holocaust. The few that do, Hayton notes, are a tiny neo-Nazi subculture, made as hate. He warns of leaving the subject to them: they gain control of the terms of debate, and of the past.',
         cite: 'Hayton, pp. 262–265',
       },
       {

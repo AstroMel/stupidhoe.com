@@ -32,10 +32,10 @@ body[data-mode="ledger"] #vignette { opacity: .25; }
 #obj span { font-family: var(--display); font-size: 24px; letter-spacing: .08em; }
 body[data-mode="ledger"] #obj { text-shadow: none; background: var(--panel); padding: 6px 16px; border: 1px solid var(--line); border-radius: var(--radius); }
 body[data-mode="ledger"] #obj span { font-size: 18px; letter-spacing: 0; }
-#hp, #purged, #medal, #cross { display: none; }
-body[data-mode="pulp"] #hp { display: flex; } body[data-mode="pulp"] #purged, body[data-mode="pulp"] #medal { display: block; } body[data-mode="pulp"] #cross { display: block; }
+#hp, #dusted, #medal, #cross { display: none; }
+body[data-mode="pulp"] #hp { display: flex; } body[data-mode="pulp"] #dusted, body[data-mode="pulp"] #medal { display: block; } body[data-mode="pulp"] #cross { display: block; }
 #hp { left: 22px; bottom: 24px; gap: 4px; } #hp i { width: 16px; height: 26px; background: var(--accent); box-shadow: var(--glow); transform: skewX(-14deg); transition: opacity .2s, background .2s; } #hp i.off { opacity: .15; box-shadow: none; } #hp i.low { background: var(--color-pulp-ember, #e0703a); }
-#purged { left: 22px; bottom: 62px; } #purged b { display: block; font-family: var(--display); font-size: 40px; line-height: 1; color: var(--fg); text-shadow: var(--glow); }
+#dusted { left: 22px; bottom: 62px; } #dusted b { display: block; font-family: var(--display); font-size: 40px; line-height: 1; color: var(--fg); text-shadow: var(--glow); }
 #medal { right: 24px; bottom: 22px; width: 64px; height: 64px; text-align: center; }
 #medal svg { width: 64px; height: 64px; } #medal .track { fill: none; stroke: var(--line); stroke-width: 4; } #medal .fill { fill: none; stroke: var(--accent); stroke-width: 4; stroke-dasharray: 125.7; stroke-dashoffset: 0; filter: drop-shadow(0 0 4px var(--accent)); }
 #medal small { position: absolute; inset: 0; display: grid; place-items: center; opacity: .9; font-size: 14px; }

@@ -18,7 +18,7 @@ export const ui = {
     const box = $('hp'), n = 10; if (box.children.length !== n) { box.innerHTML = '<i></i>'.repeat(n); }
     const on = Math.ceil((h / max) * n); [...box.children].forEach((e, i) => { e.classList.toggle('off', i >= on); e.classList.toggle('low', on <= 3); });
   },
-  setPurged(n) { $('purgedN').textContent = String(n).padStart(2, '0'); },
+  setDusted(n) { $('dustedN').textContent = String(n).padStart(2, '0'); },
   setMedal(frac) { $('medalRing').style.strokeDashoffset = String(125.7 * (1 - frac)); $('medal').style.opacity = frac >= 1 ? 1 : 0.7; },
   hurt() { const h = $('hurt'); h.style.opacity = 1; setTimeout(() => (h.style.opacity = 0), 140); },
   flash(color = '#fff', hold = 140) { const f = $('flash'); f.style.background = color; f.style.opacity = 1; setTimeout(() => (f.style.opacity = 0), hold); },

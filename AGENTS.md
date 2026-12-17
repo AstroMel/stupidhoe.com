@@ -55,6 +55,12 @@ ES modules + an import map need an HTTP server; `file://` will not work.
 - Keep it runnable at all times: if `node tools/check.mjs` fails, don't hand off.
 - Performance budget: ≤ 10 dynamic point lights per scene; one particle pool (`Dust`).
 
+## Skills (shared playbooks)
+Project skills live in `.claude/skills/<name>/SKILL.md` (plain markdown with a short frontmatter). Claude Code loads them automatically; **Gemini and humans: read them as ordinary files**, they are not Claude-specific.
+- `devstream` (+ `devstream-session-plan`, `-cocreation`, `-faq-docs`, `-learning-in-public`, `-community-safety`): how to build ALIBI in public, from Consalvo & Phelps, "Game Development Live on Twitch" (*Game Production Studies*, 2021, pp. 123–139). Claim map: `docs/research/consalvo_phelps_2021_twitch.md`.
+- Every skill paraphrases and cites page numbers; `node tools/check.mjs` checks frontmatter, cites, quote length and banned terms. Add new skills the same way.
+- The audience never overrides rules 1–8 above.
+
 ## Collaboration protocol (how Claude and Gemini work together here)
 The **git repo is the shared brain.** Agents don't talk to each other directly; they hand off through files.
 1. Pull latest. Read `docs/HANDOFF.md` (top = newest).

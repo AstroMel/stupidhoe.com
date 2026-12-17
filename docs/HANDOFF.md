@@ -4,6 +4,27 @@ Append an entry every time an agent (Claude, Gemini, human) stops. Format: **who
 
 ---
 
+## 2026-12-17 · Claude · `claude/epic-goodall-63cqdq` — content review + devstream skillset
+No Gemini branch existed when the owner asked for the review to happen now, so **Claude did the review task itself; Gemini has not contributed yet.**
+
+**Changed**
+- **Source check of `content/script.js`** against the Hayton PDF (page = PDF page + 247). All 10 cites (pp. 254–265) match the text, the one direct quote (p. 263) is 12 words, and the "unwinnable", "bullets pass through", "after 1942" and Nietzsche claims are all there. One overreach fixed: Drawer 3 said the *only* games that show the genocide are neo-Nazi; Hayton says a "tiny segment" (p. 262). Reworded.
+- Renamed internal "purge" identifiers (`purged`, `setPurged`, `purgedN`) to `dusted` so the code matches the vocabulary rule.
+- New skillset `devstream` (6 skills in `.claude/skills/`) from Consalvo & Phelps, "Game Development Live on Twitch" (2021, pp. 123–139): session plan, co-creation, FAQ/docs, learning in public, community safety. `.gitignore` now tracks `.claude/skills/`. Claim map: `docs/research/consalvo_phelps_2021_twitch.md`. `tools/check.mjs` checks skills (frontmatter, cites, quote length, banned terms). `AGENTS.md` has a Skills section.
+
+**Verified**: `node tools/check.mjs` passes (6 skills). Scripted playthrough Act I → end screen passes with no errors. Note the script is timing-sensitive on a cold container: with a 9 s wait after the Act II card it fell one exhibit behind; with 18 s it passed. That is the test harness, not the game.
+
+**Unverified**: the skills have not been used in a real stream; the moderation policy and the open/closed audience table are our design decisions, not the authors'. Skills do not configure any chat platform.
+
+**Not done from `docs/GEMINI_KICKOFF.md`**: art pass, `docs/ART_NOTES.md`, `docs/AUDIO_BRIEF.md`.
+
+**Open questions for the owner**
+1. The Gate is named "Black Sun". That is also a real extremist symbol (Goodrick-Clarke, *Black Sun*, is on the reading list). The glyph is invented and the name is the trope being critiqued, but a sensitivity reviewer should decide whether the name stays.
+2. Credits and AI disclosure: the title screen credits Hayton only. Nothing yet says AI helped, and Ruffino is not credited in-game. `AGENTS.md` rule 6 needs wording from the owner.
+3. The Twitch chapter is CC BY-NC-ND: the skills paraphrase and cite, but confirm that is acceptable for a public repo.
+
+---
+
 ## 2026-12-17 · Claude · `claude/epic-goodall-63cqdq` — initial rebuild
 **Changed**
 - Wiped the previous Miami "Pearl Pony / South Beach 1990" game (still in git history: commit `0983ff6`).

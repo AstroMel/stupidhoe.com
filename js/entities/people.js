@@ -60,7 +60,7 @@ export class Enemy {
       G.fx.dust.burst(this.pos.x, 0.5, this.pos.z, 36, G.B.hex('pulp-thule'), { spread: 1.4, up: 1.4, life: 1.5, radius: 0.28 });
       G.fx.dust.burst(this.pos.x, 1.3, this.pos.z, 36, G.B.hex('pulp-bone'), { spread: 1.2, up: 1.8, life: 1.6, radius: 0.28 });
       G.fx.dust.burst(this.pos.x, 1.8, this.pos.z, 18, G.B.hex('pulp-thule-glow'), { spread: 0.8, up: 2.2, life: 1.3, radius: 0.16 });
-      sfx.dust(); G.state.purged++; G.ui.setPurged(G.state.purged);
+      sfx.dust(); G.state.dusted++; G.ui.setDusted(G.state.dusted);
     };
     delay > 0 ? setTimeout(doIt, delay) : doIt();
   }

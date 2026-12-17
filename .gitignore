@@ -1,6 +1,8 @@
 # Source PDFs are copyrighted/licensed: cite them, never commit them
 *.pdf
-# Local agent config; the committed copy of the voice guide is docs/BRAND_VOICE.md
-.claude/
+# Local agent config; the committed copy of the voice guide is docs/BRAND_VOICE.md.
+# Project skills (.claude/skills/) ARE tracked so Claude, Gemini and the owner share them.
+.claude/*
+!.claude/skills/
 node_modules/
 .DS_Store

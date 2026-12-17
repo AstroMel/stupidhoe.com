@@ -30,7 +30,7 @@ export function createAct1(G) {
     scene.background = B.col('pulp-night'); scene.fog = new THREE.FogExp2(B.num('pulp-storm'), 0.017);
     G.setLook({ bloom: [0.85, 0.6, 0.62], exposure: 1.0, tone: THREE.ACESFilmicToneMapping });
     player.spawn(0, 30, 0); player.gun.visible = true; player.canRun = true; player.walk = B.game('player-walk');
-    ui.mode('pulp'); ui.objective(S.objectives[0]); ui.setHealth(player.hp, player.max); ui.setPurged(G.state.purged); ui.setMedal(1);
+    ui.mode('pulp'); ui.objective(S.objectives[0]); ui.setHealth(player.hp, player.max); ui.setDusted(G.state.dusted); ui.setMedal(1);
     setBed('storm');
   };
   act.respawn = () => { player.spawn(act.checkpoint.x, act.checkpoint.z, act.checkpoint.z < 0 ? 0 : 0); ui.setHealth(player.hp, player.max); ui.toast(S.checkpoint, 1800); };

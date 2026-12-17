@@ -43,7 +43,7 @@ async function boot() {
   composer.addPass(bloom); composer.addPass(new OutputPass());
 
   const input = new Input(canvas);
-  const G = { B, scene, camera, renderer, composer, bloom, input, ui, state: { purged: 0, act: 0 }, mode: 'title', frozen: false, act: null, tracers: [] };
+  const G = { B, scene, camera, renderer, composer, bloom, input, ui, state: { dusted: 0, act: 0 }, mode: 'title', frozen: false, act: null, tracers: [] };
   G.player = new Player(G);
   G.fx = { dust: new Dust(scene), pulse: new Pulse(scene, B.num('pulp-thule-glow')) };
 
@@ -88,7 +88,7 @@ async function boot() {
   };
   $('enBack').onclick = () => { $('end').classList.add('hidden'); G.frozen = false; G.act.resume?.(); };
   $('enAgain').onclick = () => { location.href = location.pathname; };
-  $('go').onclick = () => { initAudio(); G.state.purged = 0; G.goto(1); };
+  $('go').onclick = () => { initAudio(); G.state.dusted = 0; G.goto(1); };
   if (params.has('act')) { initAudio(); G.goto(clamp(+params.get('act') || 1, 1, 3)); }
 
   addEventListener('keydown', (e) => { if (e.code === 'KeyM') { const m = toggleMute(); if (G.mode === 'play') ui.toast(m ? 'Sound off' : 'Sound on', 900); } });
